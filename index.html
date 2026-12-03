@@ -1,0 +1,1748 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>e-LKPD Math Booster: Peluang &amp; Pemilihan Sampel Kelas 9 — Nadiva Angel</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Plus Jakarta Sans & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+        :root {
+            --emerald-deep: #022c22;
+            --emerald-mid: #065f46;
+            --pink-glow: #ec4899;
+            --rose-soft: #f43f5e;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background: linear-gradient(135deg, #022c22 0%, #064e3b 28%, #4c0519 68%, #831843 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+            color: #f8fafc;
+        }
+
+        .font-math {
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        /* Aesthetic Glass Panels (Green & Pink Theme) */
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(244, 114, 182, 0.32);
+            box-shadow: 0 22px 52px rgba(2, 44, 34, 0.52), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+        }
+
+        .glass-card-light {
+            background: rgba(255, 255, 255, 0.96);
+            backdrop-filter: blur(18px);
+            border: 1px solid rgba(167, 243, 208, 0.85);
+            box-shadow: 0 22px 48px rgba(2, 44, 34, 0.35);
+            color: #1e293b;
+        }
+
+        /* Floating Math & Emoji Sticker Animations */
+        @keyframes floatSlow {
+            0%, 100% { transform: translateY(0px) translateX(0px) rotate(0deg); }
+            50% { transform: translateY(-20px) translateX(12px) rotate(5deg); }
+        }
+
+        @keyframes floatReverse {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(18px) rotate(-6deg); }
+        }
+
+        @keyframes pulseGlow {
+            0%, 100% { box-shadow: 0 0 20px rgba(16, 185, 129, 0.45), 0 0 36px rgba(236, 72, 153, 0.3); }
+            50% { box-shadow: 0 0 32px rgba(236, 72, 153, 0.65), 0 0 54px rgba(16, 185, 129, 0.45); }
+        }
+
+        @keyframes shimmerSweep {
+            0% { transform: translateX(-120%) skewX(-20deg); }
+            100% { transform: translateX(220%) skewX(-20deg); }
+        }
+
+        @keyframes fadeSlideUp {
+            0% { opacity: 0; transform: translateY(16px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+
+        .animate-float-slow { animation: floatSlow 8.5s ease-in-out infinite; }
+        .animate-float-reverse { animation: floatReverse 10s ease-in-out infinite; }
+        .animate-pulse-glow { animation: pulseGlow 3.6s ease-in-out infinite; }
+        .page-enter { animation: fadeSlideUp 0.42s cubic-bezier(0.22, 1, 0.36, 1) both; }
+
+        .btn-shimmer {
+            position: relative;
+            overflow: hidden;
+        }
+        .btn-shimmer::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 45%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.32), transparent);
+            animation: shimmerSweep 3.2s infinite;
+        }
+
+        /* 3D Flip Card System */
+        .perspective-container {
+            perspective: 1400px;
+        }
+
+        .card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            transition: transform 0.65s cubic-bezier(0.34, 1.56, 0.64, 1);
+            transform-style: preserve-3d;
+        }
+
+        .card-inner.is-flipped {
+            transform: rotateY(180deg);
+        }
+
+        .card-face {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            -webkit-backface-visibility: hidden;
+            backface-visibility: hidden;
+            border-radius: 1.5rem;
+        }
+
+        .card-back {
+            transform: rotateY(180deg);
+        }
+
+        /* Interactive Emoji Sticker Chips */
+        .emoji-sticker {
+            transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+            cursor: pointer;
+            user-select: none;
+        }
+        .emoji-sticker:hover {
+            transform: scale(1.22) rotate(8deg);
+        }
+        .emoji-sticker:active {
+            transform: scale(0.92);
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: rgba(2, 44, 34, 0.4); }
+        ::-webkit-scrollbar-thumb { background: rgba(236, 72, 153, 0.5); border-radius: 999px; }
+
+        /* Print / PDF Styles */
+        @media print {
+            body {
+                background: #ffffff !important;
+                color: #0f172a !important;
+            }
+            .no-print {
+                display: none !important;
+            }
+            .print-only {
+                display: block !important;
+            }
+            .glass-panel, .glass-card-light {
+                background: #ffffff !important;
+                color: #0f172a !important;
+                border: 1px solid #cbd5e1 !important;
+                box-shadow: none !important;
+            }
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-pink-500 selection:text-white flex flex-col justify-between">
+
+    <!-- =========================================================================
+         AESTHETIC BACKGROUND: PROBABILITY & SAMPLING MATH ANIMATIONS + STICKERS
+         ========================================================================= -->
+    <div class="fixed inset-0 overflow-hidden pointer-events-none -z-10 no-print">
+        <!-- Soft Emerald & Pink Glow Orbs -->
+        <div class="absolute -top-24 -left-20 w-96 h-96 bg-emerald-500/25 rounded-full blur-3xl animate-float-slow"></div>
+        <div class="absolute top-1/3 -right-24 w-96 h-96 bg-pink-500/25 rounded-full blur-3xl animate-float-reverse"></div>
+        <div class="absolute -bottom-24 left-1/4 w-[30rem] h-[30rem] bg-teal-500/20 rounded-full blur-3xl animate-float-slow"></div>
+
+        <!-- Floating Probability & Sampling Formulas -->
+        <span class="font-math font-bold text-emerald-300/15 text-2xl sm:text-4xl absolute top-16 left-[7%] animate-float-slow">P(A) = n(A) / n(S)</span>
+        <span class="font-math font-bold text-pink-300/15 text-2xl sm:text-3xl absolute top-28 right-[9%] animate-float-reverse">F<sub>h</sub>(A) = P(A) &times; N</span>
+        <span class="font-math font-bold text-teal-200/15 text-xl sm:text-3xl absolute bottom-32 left-[8%] animate-float-reverse">P(A<sup>c</sup>) = 1 &minus; P(A)</span>
+        <span class="font-math font-bold text-rose-300/15 text-xl sm:text-3xl absolute bottom-24 right-[10%] animate-float-slow">f<sub>relatif</sub> = f(A) / n</span>
+        <span class="font-math font-bold text-emerald-200/15 text-lg sm:text-2xl absolute top-1/2 left-[4%] animate-float-slow">Sampel &sub; Populasi</span>
+
+        <!-- Floating Geometric Probability Spinner / Venn SVG -->
+        <svg class="absolute bottom-14 left-1/2 -translate-x-1/2 w-64 h-64 opacity-[0.07] animate-float-slow" viewBox="0 0 200 200" fill="none">
+            <circle cx="100" cy="100" r="80" stroke="#6ee7b7" stroke-width="2.5" stroke-dasharray="8 6"/>
+            <line x1="100" y1="20" x2="100" y2="180" stroke="#f472b6" stroke-width="2"/>
+            <line x1="20" y1="100" x2="180" y2="100" stroke="#f472b6" stroke-width="2"/>
+            <circle cx="78" cy="100" r="36" stroke="#34d399" stroke-width="2"/>
+            <circle cx="122" cy="100" r="36" stroke="#fb7185" stroke-width="2"/>
+        </svg>
+    </div>
+
+    <!-- Floating Interactive Emoji Stickers (Corner Cheerleaders) -->
+    <div class="fixed bottom-4 right-4 z-40 flex items-center gap-1.5 bg-emerald-950/80 backdrop-blur-md border border-pink-400/40 px-3 py-1.5 rounded-full shadow-xl no-print">
+        <span onclick="popStickerToast('🎲 Ruang Sampel S = {1,2,3,4,5,6} selalu jadi langkah awal!')" class="emoji-sticker text-lg" title="Klik Stiker!">🎲</span>
+        <span onclick="popStickerToast('🌿 Semangat! Peluang suksesmu makin besar saat terus berlatih!')" class="emoji-sticker text-lg" title="Klik Stiker!">🌿</span>
+        <span onclick="popStickerToast('🌸 Sampel yang representatif mencerminkan seluruh populasi!')" class="emoji-sticker text-lg" title="Klik Stiker!">🌸</span>
+        <span onclick="popStickerToast('🎯 Frekuensi Harapan = Peluang × Banyak Percobaan!')" class="emoji-sticker text-lg" title="Klik Stiker!">🎯</span>
+    </div>
+
+    <!-- Toast Notification Banner -->
+    <div id="toast-banner" class="fixed top-4 left-1/2 -translate-x-1/2 z-50 hidden max-w-md w-[92%] px-4 py-3 rounded-2xl bg-gradient-to-r from-emerald-800 via-teal-800 to-pink-700 text-white text-xs sm:text-sm font-bold shadow-2xl border border-pink-300/50 text-center transition-all no-print">
+        <span id="toast-text">Pesan notifikasi</span>
+    </div>
+
+    <!-- =========================================================================
+         TOP HEADER & 9-PAGE STEPPER NAVIGATION
+         ========================================================================= -->
+    <header class="w-full max-w-5xl mx-auto px-3 sm:px-5 pt-4 pb-2 no-print">
+        <div class="glass-panel rounded-3xl p-3.5 sm:p-4">
+            <!-- Brand & Tutor Info Bar -->
+            <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-white/15">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-emerald-500 via-teal-500 to-pink-500 flex items-center justify-center text-white font-extrabold shadow-lg animate-pulse-glow">
+                        <i data-lucide="dice-5" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                        <div class="flex items-center gap-2">
+                            <h1 class="text-sm sm:text-base font-extrabold text-white tracking-tight">
+                                e-LKPD Math Booster <span class="text-pink-300">Kelas IX</span>
+                            </h1>
+                            <span class="hidden sm:inline-block px-2.5 py-0.5 rounded-full text-[10px] font-extrabold bg-emerald-500/25 text-emerald-200 border border-emerald-400/35">
+                                Peluang &amp; Sampel
+                            </span>
+                        </div>
+                        <p class="text-[11px] text-emerald-100/80">
+                            Tutor Pembimbing: <strong class="text-pink-300">Nadiva Angel</strong> &bull; <span id="header-student-badge" class="text-emerald-200">Siswa Belum Diisi</span>
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Progress Indicator -->
+                <div class="flex items-center gap-2">
+                    <span id="page-indicator-pill" class="px-3 py-1 rounded-full bg-pink-500/25 border border-pink-300/40 text-pink-100 text-xs font-extrabold">
+                        Halaman 1 / 9
+                    </span>
+                </div>
+            </div>
+
+            <!-- 9-Step Horizontal Navigation Pills -->
+            <nav class="flex items-center gap-1.5 overflow-x-auto pt-3 pb-1" aria-label="Navigasi Halaman e-LKPD">
+                <button onclick="goToPage(1)" id="nav-btn-1" class="nav-pill shrink-0 px-3 py-1.5 rounded-xl text-xs font-extrabold bg-gradient-to-r from-emerald-500 to-pink-500 text-white shadow-md transition">
+                    1. Panduan
+                </button>
+                <button onclick="goToPage(2)" id="nav-btn-2" class="nav-pill shrink-0 px-3 py-1.5 rounded-xl text-xs font-semibold bg-white/10 text-emerald-100 hover:bg-white/20 transition">
+                    2. Tujuan
+                </button>
+                <button onclick="goToPage(3)" id="nav-btn-3" class="nav-pill shrink-0 px-3 py-1.5 rounded-xl text-xs font-semibold bg-white/10 text-emerald-100 hover:bg-white/20 transition">
+                    3. Apersepsi
+                </button>
+                <button onclick="goToPage(4)" id="nav-btn-4" class="nav-pill shrink-0 px-3 py-1.5 rounded-xl text-xs font-semibold bg-white/10 text-emerald-100 hover:bg-white/20 transition">
+                    4. Eksplorasi Konsep
+                </button>
+                <button onclick="goToPage(5)" id="nav-btn-5" class="nav-pill shrink-0 px-3 py-1.5 rounded-xl text-xs font-semibold bg-white/10 text-emerald-100 hover:bg-white/20 transition">
+                    5. Masalah &amp; Metode
+                </button>
+                <button onclick="goToPage(6)" id="nav-btn-6" class="nav-pill shrink-0 px-3 py-1.5 rounded-xl text-xs font-semibold bg-white/10 text-emerald-100 hover:bg-white/20 transition">
+                    6. Evaluasi
+                </button>
+                <button onclick="goToPage(7)" id="nav-btn-7" class="nav-pill shrink-0 px-3 py-1.5 rounded-xl text-xs font-semibold bg-white/10 text-emerald-100 hover:bg-white/20 transition">
+                    7. Refleksi
+                </button>
+                <button onclick="goToPage(8)" id="nav-btn-8" class="nav-pill shrink-0 px-3 py-1.5 rounded-xl text-xs font-semibold bg-white/10 text-emerald-100 hover:bg-white/20 transition">
+                    8. Mood Booster
+                </button>
+                <button onclick="goToPage(9)" id="nav-btn-9" class="nav-pill shrink-0 px-3 py-1.5 rounded-xl text-xs font-semibold bg-white/10 text-emerald-100 hover:bg-white/20 transition">
+                    9. Self-Reward
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- =========================================================================
+         MAIN WORKSPACE (9 PAGES)
+         ========================================================================= -->
+    <main class="flex-1 w-full max-w-5xl mx-auto px-3 sm:px-5 py-3">
+
+        <!-- =====================================================================
+             HALAMAN 1: PANDUAN e-LKPD & PERKENALAN TUTOR NADIVA ANGEL
+             ===================================================================== -->
+        <section id="page-1" class="lkpd-page page-enter space-y-5">
+            <div class="glass-panel rounded-[2rem] p-5 sm:p-8 relative overflow-hidden">
+                <div class="absolute top-0 inset-x-0 h-1.5 bg-gradient-to-r from-emerald-400 via-teal-300 to-pink-400"></div>
+
+                <!-- Tutor Introduction Card -->
+                <div class="flex flex-col md:flex-row items-center gap-5 bg-gradient-to-r from-emerald-950/70 via-teal-950/60 to-pink-950/70 border border-pink-300/35 rounded-3xl p-5 sm:p-6 mb-6">
+                    <div class="w-20 h-20 rounded-3xl bg-gradient-to-br from-emerald-400 via-teal-500 to-pink-500 flex items-center justify-center text-white font-extrabold text-2xl shrink-0 border-2 border-white/40 animate-pulse-glow">
+                        NA
+                    </div>
+                    <div class="text-center md:text-left space-y-1.5">
+                        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-pink-500/25 border border-pink-300/40 text-pink-200 text-xs font-bold">
+                            <span>🌸 Halo, Sobat Matematika Kelas IX!</span>
+                        </span>
+                        <h2 class="text-xl sm:text-2xl font-extrabold text-white">
+                            Perkenalkan, Saya <span class="bg-gradient-to-r from-emerald-300 to-pink-300 bg-clip-text text-transparent">Nadiva Angel</span>
+                        </h2>
+                        <p class="text-xs sm:text-sm text-emerald-100/90 leading-relaxed">
+                            Selamat datang di <strong>e-LKPD Math Booster</strong> pada materi <strong>Peluang dan Pemilihan Sampel</strong>! Saya akan mendampingi kamu memahami konsep peluang teoretik, peluang empiris, frekuensi harapan, hingga teknik pengambilan sampel populasi secara interaktif dan menyenangkan.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Student Identity Form + Google Apps Script Sync -->
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+                    <div class="lg:col-span-7 glass-card-light rounded-3xl p-5 sm:p-6 space-y-4">
+                        <div class="flex items-center justify-between border-b border-emerald-100 pb-3">
+                            <div>
+                                <h3 class="text-base sm:text-lg font-extrabold text-emerald-950">Identitas Peserta Didik</h3>
+                                <p class="text-xs text-slate-500">Isi data dirimu atau tarik otomatis dari server kelas</p>
+                            </div>
+                            <button type="button" onclick="fetchStudentsFromScript()" id="btn-fetch-students" class="btn-shimmer inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-gradient-to-r from-emerald-600 to-pink-500 text-white text-xs font-extrabold shadow-md hover:opacity-95 transition active:scale-95">
+                                <i data-lucide="cloud-download" class="w-4 h-4"></i>
+                                <span>Ambil Data Siswa</span>
+                            </button>
+                        </div>
+
+                        <!-- Server Student Dropdown (Shown after fetch) -->
+                        <div id="server-student-box" class="hidden bg-emerald-50 border border-emerald-200 rounded-2xl p-3 space-y-1.5">
+                            <label for="server-student-select" class="block text-xs font-extrabold text-emerald-900">
+                                Pilih Nama dari Daftar Server Google Sheets:
+                            </label>
+                            <select id="server-student-select" onchange="applySelectedStudent()" class="w-full px-3 py-2 rounded-xl bg-white border border-emerald-300 text-xs sm:text-sm font-semibold text-slate-800 focus:outline-none focus:border-pink-500">
+                                <option value="">-- Pilih Siswa --</option>
+                            </select>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                            <div class="sm:col-span-2">
+                                <label for="input-student-name" class="block text-xs font-bold text-emerald-900 mb-1">Nama Lengkap Siswa *</label>
+                                <input type="text" id="input-student-name" oninput="syncStudentBadge()" placeholder="Ketik nama lengkapmu..." class="w-full px-3.5 py-2.5 rounded-xl bg-emerald-50/70 border border-emerald-200 text-sm font-semibold text-slate-800 focus:outline-none focus:border-pink-500">
+                            </div>
+                            <div>
+                                <label for="input-student-class" class="block text-xs font-bold text-emerald-900 mb-1">Kelas *</label>
+                                <input type="text" id="input-student-class" oninput="syncStudentBadge()" placeholder="Contoh: IX-A" class="w-full px-3.5 py-2.5 rounded-xl bg-pink-50/60 border border-pink-200 text-sm font-semibold text-slate-800 focus:outline-none focus:border-emerald-500">
+                            </div>
+                            <div>
+                                <label for="input-student-absen" class="block text-xs font-bold text-emerald-900 mb-1">Nomor Absen *</label>
+                                <input type="text" id="input-student-absen" oninput="syncStudentBadge()" placeholder="Contoh: 12" class="w-full px-3.5 py-2.5 rounded-xl bg-pink-50/60 border border-pink-200 text-sm font-semibold text-slate-800 focus:outline-none focus:border-emerald-500">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Panduan Penggunaan 4 Langkah -->
+                    <div class="lg:col-span-5 bg-emerald-950/55 border border-emerald-300/25 rounded-3xl p-5 sm:p-6 flex flex-col justify-between space-y-3">
+                        <h3 class="text-base font-extrabold text-pink-200 flex items-center gap-2">
+                            <i data-lucide="compass" class="w-5 h-5 text-emerald-300"></i>
+                            <span>Panduan Belajar e-LKPD</span>
+                        </h3>
+                        <ul class="space-y-2.5 text-xs text-emerald-50/90 leading-relaxed">
+                            <li class="flex items-start gap-2.5">
+                                <span class="w-5 h-5 rounded-full bg-emerald-500 text-white font-extrabold flex items-center justify-center shrink-0 text-[11px]">1</span>
+                                <span>Lengkapi identitasmu atau klik <strong>Ambil Data Siswa</strong> untuk memuat daftar kelas.</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <span class="w-5 h-5 rounded-full bg-pink-500 text-white font-extrabold flex items-center justify-center shrink-0 text-[11px]">2</span>
+                                <span>Gunakan simulator interaktif pada <strong>Eksplorasi Konsep</strong> dan klik <strong>Kartu Flip 3D</strong> untuk membalik rumus &amp; pembahasan.</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <span class="w-5 h-5 rounded-full bg-emerald-500 text-white font-extrabold flex items-center justify-center shrink-0 text-[11px]">3</span>
+                                <span>Kerjakan <strong>10 Soal Evaluasi</strong> dan pelajari pembahasan langkah demi langkah pada setiap kartu soal.</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <span class="w-5 h-5 rounded-full bg-pink-500 text-white font-extrabold flex items-center justify-center shrink-0 text-[11px]">4</span>
+                                <span>Kirim hasil refleksimu ke rekap guru, nikmati <strong>Mood Booster</strong>, dan klaim kode acak <strong>Self-Reward</strong>!</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================================
+             HALAMAN 2: TUJUAN PEMBELAJARAN
+             ===================================================================== -->
+        <section id="page-2" class="lkpd-page hidden page-enter space-y-5">
+            <div class="glass-panel rounded-[2rem] p-5 sm:p-8">
+                <div class="flex items-center gap-3 mb-5">
+                    <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-emerald-500 to-pink-500 flex items-center justify-center text-white shadow-lg">
+                        <i data-lucide="target" class="w-6 h-6"></i>
+                    </div>
+                    <div>
+                        <span class="text-xs font-extrabold uppercase tracking-wider text-pink-300">Capaian Pembelajaran Fase D</span>
+                        <h2 class="text-xl sm:text-2xl font-extrabold text-white">Tujuan Pembelajaran</h2>
+                    </div>
+                </div>
+
+                <p class="text-xs sm:text-sm text-emerald-100/90 mb-6 leading-relaxed">
+                    Setelah mengikuti seluruh rangkaian kegiatan pada <strong>e-LKPD Math Booster</strong> bersama <strong>Nadiva Angel</strong>, peserta didik diharapkan mampu:
+                </p>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div class="glass-card-light rounded-3xl p-5 border-l-4 border-l-emerald-500">
+                        <span class="inline-block px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-xs font-extrabold mb-2">Tujuan 1 &bull; Peluang Teoretik</span>
+                        <h3 class="text-base font-extrabold text-slate-900 mb-1">Menentukan Ruang Sampel &amp; Peluang</h3>
+                        <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                            Menentukan titik sampel, ruang sampel <span class="font-math font-bold text-emerald-700">n(S)</span>, serta menghitung nilai peluang teoretik suatu kejadian <span class="font-math font-bold text-pink-600">P(A) = n(A)/n(S)</span> dengan tepat.
+                        </p>
+                    </div>
+
+                    <div class="glass-card-light rounded-3xl p-5 border-l-4 border-l-pink-500">
+                        <span class="inline-block px-2.5 py-0.5 rounded-full bg-pink-100 text-pink-800 text-xs font-extrabold mb-2">Tujuan 2 &bull; Peluang Empiris</span>
+                        <h3 class="text-base font-extrabold text-slate-900 mb-1">Membandingkan Peluang Empiris &amp; Teoretik</h3>
+                        <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                            Menghitung frekuensi relatif (peluang empiris) dari percobaan acak dan membandingkan kecenderungannya terhadap peluang teoretik saat percobaan diperbanyak.
+                        </p>
+                    </div>
+
+                    <div class="glass-card-light rounded-3xl p-5 border-l-4 border-l-pink-500">
+                        <span class="inline-block px-2.5 py-0.5 rounded-full bg-pink-100 text-pink-800 text-xs font-extrabold mb-2">Tujuan 3 &bull; Frekuensi Harapan</span>
+                        <h3 class="text-base font-extrabold text-slate-900 mb-1">Menghitung Frekuensi Harapan Kejadian</h3>
+                        <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                            Memprediksi banyaknya kemunculan yang diharapkan dari suatu kejadian dalam <span class="font-math font-bold text-emerald-700">N</span> kali percobaan menggunakan rumus <span class="font-math font-bold text-pink-600">F<sub>h</sub>(A) = P(A) &times; N</span>.
+                        </p>
+                    </div>
+
+                    <div class="glass-card-light rounded-3xl p-5 border-l-4 border-l-emerald-500">
+                        <span class="inline-block px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-xs font-extrabold mb-2">Tujuan 4 &bull; Pemilihan Sampel</span>
+                        <h3 class="text-base font-extrabold text-slate-900 mb-1">Merancang Pemilihan Sampel Representatif</h3>
+                        <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                            Membedakan populasi dan sampel serta memilih teknik sampling (acak sederhana, berlapis, sistematis, klaster) yang bebas bias untuk menyimpulkan karakteristik populasi.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================================
+             HALAMAN 3: APERSEPSI (SIMULATOR LEMPAR KOIN/DADU & PEMANASAN)
+             ===================================================================== -->
+        <section id="page-3" class="lkpd-page hidden page-enter space-y-5">
+            <div class="glass-panel rounded-[2rem] p-5 sm:p-8 space-y-6">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <div>
+                        <span class="text-xs font-extrabold uppercase tracking-wider text-pink-300">Stimulasi Awal</span>
+                        <h2 class="text-xl sm:text-2xl font-extrabold text-white">Apersepsi: Misteri Undian OSIS &amp; Survei Kantin 🎲</h2>
+                    </div>
+                    <span class="px-3 py-1 rounded-full bg-emerald-500/25 border border-emerald-300/35 text-emerald-200 text-xs font-bold">
+                        Eksperimen Mini
+                    </span>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-center">
+                    <!-- Interactive Dice Roll Experiment -->
+                    <div class="lg:col-span-6 glass-card-light rounded-3xl p-5 space-y-4">
+                        <h3 class="text-base font-extrabold text-emerald-950">Percobaan Lempar Dadu Bermata 6</h3>
+                        <p class="text-xs text-slate-600 leading-relaxed">
+                            Coba lempar dadu virtual di bawah ini beberapa kali dan amati bagaimana <strong>Peluang Empiris</strong> munculnya mata dadu <strong>Prima {2, 3, 5}</strong> mendekati <strong>Peluang Teoretiknya (3/6 = 0,50)</strong>!
+                        </p>
+
+                        <div class="flex items-center justify-between bg-gradient-to-r from-emerald-50 to-pink-50 border border-emerald-200 rounded-2xl p-4">
+                            <div class="flex items-center gap-3">
+                                <div id="apersepsi-dice-face" class="w-14 h-14 rounded-2xl bg-gradient-to-br from-emerald-600 to-pink-500 text-white font-math text-2xl font-extrabold flex items-center justify-center shadow-lg">
+                                    🎲
+                                </div>
+                                <div>
+                                    <p class="text-xs font-bold text-slate-500">Hasil Lemparan Terakhir:</p>
+                                    <p id="apersepsi-dice-status" class="text-sm font-extrabold text-emerald-900">Belum dilempar</p>
+                                </div>
+                            </div>
+
+                            <div class="flex flex-col sm:flex-row gap-2">
+                                <button type="button" onclick="rollApersepsiDice(1)" class="px-3 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold transition active:scale-95">
+                                    Lempar 1x
+                                </button>
+                                <button type="button" onclick="rollApersepsiDice(10)" class="px-3 py-2 rounded-xl bg-pink-500 hover:bg-pink-600 text-white text-xs font-extrabold transition active:scale-95">
+                                    +10x Cepat
+                                </button>
+                                <button type="button" onclick="resetApersepsiDice()" class="px-2.5 py-2 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-700 text-xs font-bold transition" title="Stel Ulang">
+                                    ↺
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-3 gap-2 text-center font-math">
+                            <div class="p-2.5 rounded-xl bg-emerald-50 border border-emerald-200">
+                                <p class="text-[11px] font-sans font-semibold text-slate-500">Total Lempar</p>
+                                <p id="stat-dice-total" class="text-base font-extrabold text-emerald-900">0</p>
+                            </div>
+                            <div class="p-2.5 rounded-xl bg-pink-50 border border-pink-200">
+                                <p class="text-[11px] font-sans font-semibold text-slate-500">Prima {2,3,5}</p>
+                                <p id="stat-dice-prime" class="text-base font-extrabold text-pink-700">0</p>
+                            </div>
+                            <div class="p-2.5 rounded-xl bg-teal-50 border border-teal-200">
+                                <p class="text-[11px] font-sans font-semibold text-slate-500">P<sub>empiris</sub></p>
+                                <p id="stat-dice-emp" class="text-base font-extrabold text-teal-800">0,00</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Warm-Up Question -->
+                    <div class="lg:col-span-6 bg-emerald-950/60 border border-pink-300/30 rounded-3xl p-5 sm:p-6 space-y-4">
+                        <span class="inline-block px-3 py-1 rounded-full bg-pink-500/25 text-pink-200 text-xs font-extrabold">
+                            Pertanyaan Pemanasan 💡
+                        </span>
+                        <p class="text-xs sm:text-sm text-white font-semibold leading-relaxed">
+                            OSIS ingin mengetahui menu makan siang favorit dari <strong>900 siswa SMP</strong> (Kelas VII, VIII, dan IX). Jika mereka hanya mewawancarai <strong>30 siswa yang sedang antre di stan bakso</strong>, apakah hasil survei tersebut akurat untuk mewakili seluruh siswa sekolah?
+                        </p>
+
+                        <div class="space-y-2">
+                            <button type="button" onclick="checkApersepsiAnswer(false)" class="w-full text-left p-3 rounded-2xl bg-white/10 hover:bg-white/20 border border-white/15 text-xs sm:text-sm text-emerald-50 font-semibold transition">
+                                A. Ya, karena 30 siswa sudah cukup mewakili 900 siswa tanpa peduli tempatnya.
+                            </button>
+                            <button type="button" onclick="checkApersepsiAnswer(true)" class="w-full text-left p-3 rounded-2xl bg-white/10 hover:bg-white/20 border border-white/15 text-xs sm:text-sm text-emerald-50 font-semibold transition">
+                                B. Tidak, karena sampel mengalami bias (hanya diambil dari penggemar bakso) dan tidak acak antarjenjang kelas.
+                            </button>
+                        </div>
+
+                        <div id="apersepsi-feedback" class="hidden p-3.5 rounded-2xl text-xs font-bold leading-relaxed"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================================
+             HALAMAN 4: EKSPLORASI KONSEP (PELUANG, EMPIRIS, FREKUENSI HARAPAN, PEMILIHAN SAMPEL)
+             ===================================================================== -->
+        <section id="page-4" class="lkpd-page hidden page-enter space-y-6">
+            <!-- Simulator Interaktif Frekuensi Harapan & Sampel -->
+            <div class="glass-panel rounded-[2rem] p-5 sm:p-7 space-y-5">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <div>
+                        <span class="text-xs font-extrabold uppercase tracking-wider text-emerald-300">Laboratorium Interaktif</span>
+                        <h2 class="text-xl sm:text-2xl font-extrabold text-white">Eksplorasi Peluang, Frekuensi Harapan &amp; Pemilihan Sampel</h2>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <button type="button" onclick="flipAllConceptCards(true)" class="px-3 py-1.5 rounded-xl bg-emerald-500/30 hover:bg-emerald-500/45 border border-emerald-300/40 text-emerald-100 text-xs font-bold transition">
+                            Balik Semua Kartu ↻
+                        </button>
+                        <button type="button" onclick="flipAllConceptCards(false)" class="px-3 py-1.5 rounded-xl bg-pink-500/30 hover:bg-pink-500/45 border border-pink-300/40 text-pink-100 text-xs font-bold transition">
+                            Reset Kartu ↺
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Interactive Simulator Box -->
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 bg-emerald-950/65 border border-emerald-300/25 rounded-3xl p-4 sm:p-5">
+                    <div class="lg:col-span-6 space-y-3">
+                        <h3 class="text-sm font-extrabold text-pink-300">1. Simulator Peluang &amp; Frekuensi Harapan</h3>
+                        <p class="text-xs text-emerald-100/80">Atur jumlah titik sampel kejadian <span class="font-math text-emerald-300">n(A)</span> dari ruang sampel <span class="font-math text-pink-300">n(S) = 20</span> kartu undian, serta banyak percobaan <span class="font-math text-emerald-300">N</span>:</p>
+
+                        <div class="space-y-2 bg-black/25 p-3.5 rounded-2xl border border-white/10">
+                            <div class="flex justify-between text-xs font-bold">
+                                <span class="text-emerald-200">Titik Sampel Kejadian n(A):</span>
+                                <span id="sim-na-label" class="font-math text-white">5 dari 20</span>
+                            </div>
+                            <input type="range" id="sim-na-slider" min="0" max="20" value="5" oninput="updateConceptSimulator()" class="w-full accent-emerald-400 cursor-pointer">
+
+                            <div class="flex justify-between text-xs font-bold pt-1">
+                                <span class="text-pink-200">Banyak Percobaan (N):</span>
+                                <span id="sim-n-label" class="font-math text-white">120 kali</span>
+                            </div>
+                            <input type="range" id="sim-n-slider" min="20" max="400" step="20" value="120" oninput="updateConceptSimulator()" class="w-full accent-pink-400 cursor-pointer">
+                        </div>
+
+                        <div class="grid grid-cols-3 gap-2 font-math text-center">
+                            <div class="p-2.5 rounded-xl bg-white/10 border border-emerald-400/30">
+                                <p class="text-[10px] font-sans text-emerald-200">Peluang P(A)</p>
+                                <p id="sim-prob-out" class="text-sm sm:text-base font-extrabold text-white">5/20 = 0,25</p>
+                            </div>
+                            <div class="p-2.5 rounded-xl bg-white/10 border border-pink-400/30">
+                                <p class="text-[10px] font-sans text-pink-200">Komplemen P(A<sup>c</sup>)</p>
+                                <p id="sim-comp-out" class="text-sm sm:text-base font-extrabold text-pink-300">0,75</p>
+                            </div>
+                            <div class="p-2.5 rounded-xl bg-gradient-to-r from-emerald-600/50 to-pink-600/50 border border-white/25">
+                                <p class="text-[10px] font-sans text-white">Frek. Harapan F<sub>h</sub></p>
+                                <p id="sim-fh-out" class="text-sm sm:text-base font-extrabold text-amber-300">30 kali</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="lg:col-span-6 space-y-3">
+                        <h3 class="text-sm font-extrabold text-emerald-300">2. Simulator Stratified Random Sampling (Sampel Berlapis)</h3>
+                        <p class="text-xs text-emerald-100/80">Populasi sekolah terdiri dari <strong>300 siswa Kelas VII</strong>, <strong>350 siswa Kelas VIII</strong>, dan <strong>250 siswa Kelas IX</strong> (Total = 900 siswa). Atur ukuran sampel survei:</p>
+
+                        <div class="space-y-2 bg-black/25 p-3.5 rounded-2xl border border-white/10">
+                            <div class="flex justify-between text-xs font-bold">
+                                <span class="text-pink-200">Ukuran Sampel Total (n):</span>
+                                <span id="sim-sample-total-label" class="font-math text-white">90 siswa (10%)</span>
+                            </div>
+                            <input type="range" id="sim-sample-slider" min="45" max="270" step="45" value="90" oninput="updateSamplingSimulator()" class="w-full accent-pink-400 cursor-pointer">
+                        </div>
+
+                        <div class="grid grid-cols-3 gap-2 font-math text-center">
+                            <div class="p-2.5 rounded-xl bg-emerald-500/20 border border-emerald-300/30">
+                                <p class="text-[10px] font-sans text-emerald-200">Sampel Kls VII</p>
+                                <p id="sim-s7" class="text-sm sm:text-base font-extrabold text-white">30 siswa</p>
+                            </div>
+                            <div class="p-2.5 rounded-xl bg-teal-500/20 border border-teal-300/30">
+                                <p class="text-[10px] font-sans text-teal-200">Sampel Kls VIII</p>
+                                <p id="sim-s8" class="text-sm sm:text-base font-extrabold text-white">35 siswa</p>
+                            </div>
+                            <div class="p-2.5 rounded-xl bg-pink-500/20 border border-pink-300/30">
+                                <p class="text-[10px] font-sans text-pink-200">Sampel Kls IX</p>
+                                <p id="sim-s9" class="text-sm sm:text-base font-extrabold text-white">25 siswa</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 8 Kartu Flip 3D Konsep Utama -->
+                <div>
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                        <p class="text-xs font-bold text-pink-200">
+                            💡 Klik setiap kartu di bawah untuk membalik (Flip 3D) dan melihat rumus beserta contoh penyelesaiannya:
+                        </p>
+                        <div class="flex flex-wrap gap-1.5">
+                            <button type="button" onclick="filterConceptCards('all')" class="concept-filter-btn px-2.5 py-1 rounded-lg bg-gradient-to-r from-emerald-500 to-pink-500 text-white text-[11px] font-bold">Semua (8)</button>
+                            <button type="button" onclick="filterConceptCards('peluang')" class="concept-filter-btn px-2.5 py-1 rounded-lg bg-white/10 text-emerald-100 text-[11px] font-bold">Peluang &amp; F<sub>h</sub></button>
+                            <button type="button" onclick="filterConceptCards('sampel')" class="concept-filter-btn px-2.5 py-1 rounded-lg bg-white/10 text-emerald-100 text-[11px] font-bold">Pemilihan Sampel</button>
+                        </div>
+                    </div>
+
+                    <div id="concept-cards-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                        <!-- Rendered via JS -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================================
+             HALAMAN 5: MASALAH & PENYELESAIAN MENGGUNAKAN METODE PELUANG & PEMILIHAN SAMPEL
+             ===================================================================== -->
+        <section id="page-5" class="lkpd-page hidden page-enter space-y-5">
+            <div class="glass-panel rounded-[2rem] p-5 sm:p-8 space-y-6">
+                <div>
+                    <span class="text-xs font-extrabold uppercase tracking-wider text-pink-300">Pemecahan Masalah Kontekstual</span>
+                    <h2 class="text-xl sm:text-2xl font-extrabold text-white">Masalah &amp; Penyelesaian Metode Peluang dan Pemilihan Sampel</h2>
+                </div>
+
+                <!-- Case Study Problem Box -->
+                <div class="glass-card-light rounded-3xl p-5 sm:p-6 border-t-4 border-t-pink-500 space-y-3">
+                    <div class="flex items-center gap-2 text-emerald-800 font-extrabold text-sm">
+                        <i data-lucide="briefcase" class="w-4 h-4 text-pink-600"></i>
+                        <span>Studi Kasus: Festival Sains &amp; Survei Literasi Digital SMP Nusantara</span>
+                    </div>
+                    <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+                        SMP Nusantara memiliki <strong>600 siswa</strong> (240 siswa kelas VII, 200 siswa kelas VIII, dan 160 siswa kelas IX). Panitia mengadakan dua kegiatan:
+                        <br>1. <strong>Survei Literasi Digital:</strong> Mengambil sampel proporsional sebanyak <strong>10% dari setiap jenjang kelas</strong> secara acak.
+                        <br>2. <strong>Undian Doorprize Roda Putar:</strong> Roda memiliki <strong>12 juring sama besar</strong> bernomor 1 sampai 12. Nomor kelipatan 3 mendapat hadiah utama. Roda diputar sebanyak <strong>240 kali</strong> selama acara berlangsung.
+                    </p>
+                </div>
+
+                <!-- 4 Flip 3D Cards for Problem-Solving Methods -->
+                <p class="text-xs font-bold text-emerald-200">
+                    🔄 Klik setiap kartu metode penyelesaian di bawah ini untuk membalik (Flip 3D) dan melihat langkah perhitungannya:
+                </p>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <!-- Method Card 1 -->
+                    <div class="h-[260px] perspective-container cursor-pointer" onclick="this.querySelector('.card-inner').classList.toggle('is-flipped')">
+                        <div class="card-inner">
+                            <div class="card-face glass-card-light p-5 flex flex-col justify-between border-l-4 border-l-emerald-500">
+                                <div class="flex justify-between items-center">
+                                    <span class="px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-extrabold">Metode 1 &bull; Stratified Sampling</span>
+                                    <span class="text-xs font-bold text-slate-400">Klik Balik ↻</span>
+                                </div>
+                                <div class="my-auto">
+                                    <h3 class="text-base sm:text-lg font-extrabold text-slate-900 mb-1">Menentukan Alokasi Sampel Berlapis</h3>
+                                    <p class="text-xs sm:text-sm text-slate-600">Bagaimana menghitung jumlah sampel yang adil dan bebas bias dari Kelas VII, VIII, dan IX?</p>
+                                </div>
+                                <span class="text-xs font-extrabold text-emerald-700">Lihat Langkah Penyelesaian &rarr;</span>
+                            </div>
+                            <div class="card-face card-back bg-gradient-to-br from-emerald-950 via-teal-950 to-pink-950 text-white p-5 border border-emerald-400/40 flex flex-col justify-between">
+                                <div class="flex justify-between items-center">
+                                    <span class="text-xs font-extrabold text-emerald-300">Penyelesaian Stratified Sampling</span>
+                                    <span class="text-xs text-pink-200">↺</span>
+                                </div>
+                                <div class="text-xs space-y-1.5 font-math bg-black/30 p-3.5 rounded-2xl border border-white/10">
+                                    <p>&bull; Sampel Kls VII = 10% &times; 240 = <b class="text-emerald-300">24 siswa</b></p>
+                                    <p>&bull; Sampel Kls VIII = 10% &times; 200 = <b class="text-emerald-300">20 siswa</b></p>
+                                    <p>&bull; Sampel Kls IX = 10% &times; 160 = <b class="text-emerald-300">16 siswa</b></p>
+                                    <p class="pt-1 border-t border-white/15 text-pink-200">Total Sampel = 24 + 20 + 16 = <b>60 siswa</b></p>
+                                </div>
+                                <p class="text-[11px] text-emerald-200">Tiap kelompok diundi secara acak sederhana agar proporsional.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Method Card 2 -->
+                    <div class="h-[260px] perspective-container cursor-pointer" onclick="this.querySelector('.card-inner').classList.toggle('is-flipped')">
+                        <div class="card-inner">
+                            <div class="card-face glass-card-light p-5 flex flex-col justify-between border-l-4 border-l-pink-500">
+                                <div class="flex justify-between items-center">
+                                    <span class="px-3 py-1 rounded-full bg-pink-100 text-pink-800 text-xs font-extrabold">Metode 2 &bull; Ruang Sampel &amp; Peluang</span>
+                                    <span class="text-xs font-bold text-slate-400">Klik Balik ↻</span>
+                                </div>
+                                <div class="my-auto">
+                                    <h3 class="text-base sm:text-lg font-extrabold text-slate-900 mb-1">Menghitung Peluang Hadiah Utama</h3>
+                                    <p class="text-xs sm:text-sm text-slate-600">Berapa peluang jarum roda putar berhenti pada juring bernomor kelipatan 3?</p>
+                                </div>
+                                <span class="text-xs font-extrabold text-pink-600">Lihat Langkah Penyelesaian &rarr;</span>
+                            </div>
+                            <div class="card-face card-back bg-gradient-to-br from-pink-950 via-rose-950 to-emerald-950 text-white p-5 border border-pink-400/40 flex flex-col justify-between">
+                                <div class="flex justify-between items-center">
+                                    <span class="text-xs font-extrabold text-pink-300">Penyelesaian Peluang Teoretik</span>
+                                    <span class="text-xs text-emerald-200">↺</span>
+                                </div>
+                                <div class="text-xs space-y-1.5 font-math bg-black/30 p-3.5 rounded-2xl border border-white/10">
+                                    <p>&bull; S = {1, 2, ..., 12} &rArr; n(S) = 12</p>
+                                    <p>&bull; A = Kelipatan 3 = {3, 6, 9, 12} &rArr; n(A) = 4</p>
+                                    <p>&bull; P(A) = n(A) / n(S) = 4 / 12 = <b class="text-pink-300">1/3</b></p>
+                                </div>
+                                <p class="text-[11px] text-pink-200">Peluang mendapat hadiah utama adalah 1/3 (atau 33,3%).</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Method Card 3 -->
+                    <div class="h-[260px] perspective-container cursor-pointer" onclick="this.querySelector('.card-inner').classList.toggle('is-flipped')">
+                        <div class="card-inner">
+                            <div class="card-face glass-card-light p-5 flex flex-col justify-between border-l-4 border-l-pink-500">
+                                <div class="flex justify-between items-center">
+                                    <span class="px-3 py-1 rounded-full bg-pink-100 text-pink-800 text-xs font-extrabold">Metode 3 &bull; Frekuensi Harapan</span>
+                                    <span class="text-xs font-bold text-slate-400">Klik Balik ↻</span>
+                                </div>
+                                <div class="my-auto">
+                                    <h3 class="text-base sm:text-lg font-extrabold text-slate-900 mb-1">Memprediksi Stok Hadiah Utama</h3>
+                                    <p class="text-xs sm:text-sm text-slate-600">Jika roda diputar sebanyak 240 kali, berapa banyak hadiah utama yang diharapkan keluar?</p>
+                                </div>
+                                <span class="text-xs font-extrabold text-pink-600">Lihat Langkah Penyelesaian &rarr;</span>
+                            </div>
+                            <div class="card-face card-back bg-gradient-to-br from-emerald-950 via-teal-950 to-pink-950 text-white p-5 border border-pink-400/40 flex flex-col justify-between">
+                                <div class="flex justify-between items-center">
+                                    <span class="text-xs font-extrabold text-amber-300">Penyelesaian Frekuensi Harapan</span>
+                                    <span class="text-xs text-pink-200">↺</span>
+                                </div>
+                                <div class="text-xs space-y-1.5 font-math bg-black/30 p-3.5 rounded-2xl border border-white/10">
+                                    <p>&bull; Diketahui P(A) = 1/3 dan N = 240</p>
+                                    <p>&bull; F<sub>h</sub>(A) = P(A) &times; N</p>
+                                    <p>&bull; F<sub>h</sub>(A) = (1/3) &times; 240 = <b class="text-amber-300">80 kali</b></p>
+                                </div>
+                                <p class="text-[11px] text-emerald-200">Panitia disarankan menyiapkan minimal 80 hadiah utama.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Method Card 4 -->
+                    <div class="h-[260px] perspective-container cursor-pointer" onclick="this.querySelector('.card-inner').classList.toggle('is-flipped')">
+                        <div class="card-inner">
+                            <div class="card-face glass-card-light p-5 flex flex-col justify-between border-l-4 border-l-emerald-500">
+                                <div class="flex justify-between items-center">
+                                    <span class="px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-extrabold">Metode 4 &bull; Peluang Komplemen</span>
+                                    <span class="text-xs font-bold text-slate-400">Klik Balik ↻</span>
+                                </div>
+                                <div class="my-auto">
+                                    <h3 class="text-base sm:text-lg font-extrabold text-slate-900 mb-1">Peluang Bukan Hadiah Utama</h3>
+                                    <p class="text-xs sm:text-sm text-slate-600">Berapa peluang peserta mendapatkan hadiah hiburan (bukan kelipatan 3)?</p>
+                                </div>
+                                <span class="text-xs font-extrabold text-emerald-700">Lihat Langkah Penyelesaian &rarr;</span>
+                            </div>
+                            <div class="card-face card-back bg-gradient-to-br from-pink-950 via-rose-950 to-emerald-950 text-white p-5 border border-emerald-400/40 flex flex-col justify-between">
+                                <div class="flex justify-between items-center">
+                                    <span class="text-xs font-extrabold text-emerald-300">Penyelesaian Peluang Komplemen</span>
+                                    <span class="text-xs text-pink-200">↺</span>
+                                </div>
+                                <div class="text-xs space-y-1.5 font-math bg-black/30 p-3.5 rounded-2xl border border-white/10">
+                                    <p>&bull; P(A<sup>c</sup>) = 1 &minus; P(A)</p>
+                                    <p>&bull; P(A<sup>c</sup>) = 1 &minus; (1/3) = <b class="text-emerald-300">2/3</b></p>
+                                    <p>&bull; Frekuensi Harapan Hiburan = 2/3 &times; 240 = <b>160</b></p>
+                                </div>
+                                <p class="text-[11px] text-pink-200">Total kejadian: 80 hadiah utama + 160 hiburan = 240.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================================
+             HALAMAN 6: EVALUASI (10 SOAL + FLIP 3D PEMBAHASAN SETIAP SOAL)
+             ===================================================================== -->
+        <section id="page-6" class="lkpd-page hidden page-enter space-y-5">
+            <div class="glass-panel rounded-[2rem] p-5 sm:p-8 space-y-5">
+                <div class="flex flex-wrap items-center justify-between gap-3">
+                    <div>
+                        <span class="text-xs font-extrabold uppercase tracking-wider text-pink-300">Asesmen Formatif</span>
+                        <h2 class="text-xl sm:text-2xl font-extrabold text-white">Evaluasi Peluang &amp; Pemilihan Sampel (10 Soal)</h2>
+                    </div>
+
+                    <div class="flex items-center gap-2">
+                        <span id="eval-progress-text" class="px-3 py-1.5 rounded-full bg-white/15 border border-white/20 text-xs font-extrabold text-white">
+                            Soal 1 / 10
+                        </span>
+                        <span id="eval-score-badge" class="px-3.5 py-1.5 rounded-full bg-gradient-to-r from-emerald-500 to-pink-500 text-white text-xs font-extrabold shadow-md">
+                            Skor: 0
+                        </span>
+                    </div>
+                </div>
+
+                <!-- 3D Flip Question Card -->
+                <div class="max-w-2xl mx-auto">
+                    <div id="eval-card-wrapper" class="relative w-full min-h-[430px] perspective-container mb-4">
+                        <div id="eval-card-inner" class="card-inner">
+                            <!-- FRONT: QUESTION & OPTIONS -->
+                            <div class="card-face glass-card-light p-5 sm:p-7 flex flex-col justify-between">
+                                <div>
+                                    <div class="flex items-center justify-between mb-3">
+                                        <span id="eval-topic-badge" class="px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-extrabold">
+                                            Peluang Teoretik
+                                        </span>
+                                        <span id="eval-level-badge" class="text-xs font-bold text-pink-600">Level: Dasar</span>
+                                    </div>
+                                    <div id="eval-question-text" class="text-sm sm:text-base font-bold text-slate-800 bg-gradient-to-r from-emerald-50 to-pink-50 border border-emerald-200 rounded-2xl p-4 leading-relaxed">
+                                        <!-- Question injected by JS -->
+                                    </div>
+                                </div>
+
+                                <div id="eval-options-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 my-4">
+                                    <!-- Options A-D injected by JS -->
+                                </div>
+
+                                <div class="pt-3 border-t border-emerald-100 flex items-center justify-between gap-2 min-h-[42px]">
+                                    <div id="eval-feedback-text" class="text-xs sm:text-sm font-bold text-slate-500">
+                                        Pilih jawaban yang paling tepat!
+                                    </div>
+                                    <button type="button" id="btn-flip-eval" onclick="flipEvalCard()" class="hidden items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-gradient-to-r from-emerald-600 to-pink-500 text-white text-xs font-extrabold shadow-sm hover:opacity-95 transition">
+                                        <i data-lucide="rotate-cw" class="w-3.5 h-3.5"></i>
+                                        <span>Balik Pembahasan 3D</span>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- BACK: STEP-BY-STEP EXPLANATION -->
+                            <div class="card-face card-back bg-gradient-to-br from-emerald-950 via-teal-950 to-pink-950 text-white p-6 sm:p-7 border border-pink-400/40 flex flex-col justify-between">
+                                <div class="flex items-center justify-between">
+                                    <span class="px-3 py-1 rounded-full bg-pink-500/25 border border-pink-300/40 text-pink-200 text-xs font-extrabold">
+                                        ✨ Pembahasan Langkah demi Langkah
+                                    </span>
+                                    <button type="button" onclick="flipEvalCard()" class="text-xs font-bold text-emerald-200 hover:text-white flex items-center gap-1">
+                                        <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i> Kembali ke Soal
+                                    </button>
+                                </div>
+
+                                <div class="my-auto space-y-3 py-3 overflow-y-auto">
+                                    <div class="bg-white/10 border border-emerald-300/25 rounded-2xl p-3.5">
+                                        <p class="text-[11px] uppercase font-extrabold text-emerald-300 mb-1">Kunci Jawaban Benar:</p>
+                                        <p id="eval-correct-ans-text" class="font-math text-sm sm:text-base font-extrabold text-white"></p>
+                                    </div>
+
+                                    <div class="bg-black/30 border border-pink-300/20 rounded-2xl p-4">
+                                        <p class="text-[11px] uppercase font-extrabold text-pink-300 mb-1.5">Penjelasan Lengkap:</p>
+                                        <p id="eval-explanation-text" class="text-xs sm:text-sm text-emerald-50 leading-relaxed"></p>
+                                    </div>
+                                </div>
+
+                                <div class="pt-3 border-t border-white/15 flex justify-end">
+                                    <button type="button" onclick="nextEvalQuestion()" class="px-4 py-2 rounded-xl bg-gradient-to-r from-emerald-500 to-pink-500 text-white text-xs font-extrabold shadow-md">
+                                        Soal Berikutnya &rarr;
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Question Quick Number Navigator -->
+                    <div class="flex flex-wrap items-center justify-between gap-3">
+                        <div id="eval-dots-bar" class="flex flex-wrap gap-1.5">
+                            <!-- 1..10 pills injected by JS -->
+                        </div>
+
+                        <div class="flex items-center gap-2">
+                            <button type="button" onclick="prevEvalQuestion()" class="px-3.5 py-2 rounded-xl bg-white/15 hover:bg-white/25 text-white text-xs font-bold border border-white/20 transition">
+                                &larr; Sebelumnya
+                            </button>
+                            <button type="button" onclick="nextEvalQuestion()" class="px-4 py-2 rounded-xl bg-gradient-to-r from-emerald-500 to-pink-500 text-white text-xs font-extrabold shadow-md transition">
+                                Berikutnya &rarr;
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================================
+             HALAMAN 7: REFLEKSI & PENGIRIMAN HASIL KE GOOGLE SHEETS / PDF
+             ===================================================================== -->
+        <section id="page-7" class="lkpd-page hidden page-enter space-y-5">
+            <div class="glass-panel rounded-[2rem] p-5 sm:p-8 space-y-6">
+                <div>
+                    <span class="text-xs font-extrabold uppercase tracking-wider text-emerald-300">Evaluasi Diri</span>
+                    <h2 class="text-xl sm:text-2xl font-extrabold text-white">Refleksi Pembelajaran &amp; Kirim Laporan</h2>
+                    <p class="text-xs sm:text-sm text-emerald-100/85 mt-1">
+                        Isi refleksi belajarmu hari ini agar <strong>Nadiva Angel</strong> dapat mengetahui bagian yang sudah kamu kuasai dan yang masih perlu pendampingan.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+                    <div class="lg:col-span-7 glass-card-light rounded-3xl p-5 sm:p-6 space-y-4">
+                        <div>
+                            <label class="block text-xs font-extrabold text-emerald-950 mb-2">1. Tingkat Pemahaman Saya Hari Ini:</label>
+                            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+                                <button type="button" onclick="selectUnderstanding(this, 'Sangat Paham')" class="und-btn p-2.5 rounded-xl border border-emerald-200 bg-emerald-50 text-xs font-bold text-emerald-900 transition">🌟 Sangat Paham</button>
+                                <button type="button" onclick="selectUnderstanding(this, 'Paham')" class="und-btn p-2.5 rounded-xl border border-emerald-200 bg-emerald-50 text-xs font-bold text-emerald-900 transition">😊 Paham</button>
+                                <button type="button" onclick="selectUnderstanding(this, 'Cukup Paham')" class="und-btn p-2.5 rounded-xl border border-pink-200 bg-pink-50 text-xs font-bold text-pink-900 transition">🤔 Cukup Paham</button>
+                                <button type="button" onclick="selectUnderstanding(this, 'Perlu Bimbingan')" class="und-btn p-2.5 rounded-xl border border-pink-200 bg-pink-50 text-xs font-bold text-pink-900 transition">🌱 Perlu Latihan</button>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label for="ref-favorite" class="block text-xs font-extrabold text-emerald-950 mb-1">2. Konsep yang Paling Saya Sukai:</label>
+                            <input type="text" id="ref-favorite" placeholder="Contoh: Menghitung frekuensi harapan & teknik sampling acak" class="w-full px-3.5 py-2.5 rounded-xl bg-emerald-50/70 border border-emerald-200 text-xs sm:text-sm font-semibold text-slate-800 focus:outline-none focus:border-pink-500">
+                        </div>
+
+                        <div>
+                            <label for="ref-note" class="block text-xs font-extrabold text-emerald-950 mb-1">3. Catatan / Pertanyaan untuk Tutor Nadiva Angel:</label>
+                            <textarea id="ref-note" rows="3" placeholder="Tuliskan pesan, kesan belajar, atau materi yang ingin ditanyakan..." class="w-full px-3.5 py-2.5 rounded-xl bg-pink-50/50 border border-pink-200 text-xs sm:text-sm font-semibold text-slate-800 focus:outline-none focus:border-emerald-500"></textarea>
+                        </div>
+
+                        <div class="flex flex-wrap gap-2.5 pt-1 no-print">
+                            <button type="button" onclick="submitToGoogleSheets()" id="btn-submit-sheets" class="btn-shimmer flex-1 min-w-[200px] py-3 px-4 rounded-2xl bg-gradient-to-r from-emerald-600 via-teal-600 to-pink-500 text-white text-xs sm:text-sm font-extrabold shadow-lg hover:opacity-95 transition active:scale-95">
+                                📤 Kirim Hasil ke Google Sheets
+                            </button>
+                            <button type="button" onclick="window.print()" class="py-3 px-4 rounded-2xl bg-slate-800 hover:bg-slate-900 text-white text-xs sm:text-sm font-extrabold transition">
+                                🖨️ Simpan / Cetak PDF
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Live Summary Preview Card -->
+                    <div class="lg:col-span-5 bg-emerald-950/65 border border-pink-300/30 rounded-3xl p-5 sm:p-6 flex flex-col justify-between space-y-4">
+                        <div class="space-y-3">
+                            <h3 class="text-base font-extrabold text-pink-300 flex items-center gap-2">
+                                <i data-lucide="file-check-2" class="w-5 h-5 text-emerald-300"></i>
+                                <span>Ringkasan Hasil Belajar</span>
+                            </h3>
+                            <div class="space-y-2 text-xs text-emerald-50 bg-black/25 p-4 rounded-2xl border border-white/10">
+                                <p><strong>Nama Siswa:</strong> <span id="recap-name">-</span></p>
+                                <p><strong>Kelas / Absen:</strong> <span id="recap-class">-</span></p>
+                                <p><strong>Tutor:</strong> Nadiva Angel</p>
+                                <p><strong>Skor Evaluasi:</strong> <span id="recap-score" class="text-amber-300 font-extrabold">0 / 100</span></p>
+                                <p><strong>Pemahaman Diri:</strong> <span id="recap-understanding">Belum dipilih</span></p>
+                            </div>
+                        </div>
+
+                        <div id="sheets-status-box" class="p-3 rounded-2xl bg-white/10 border border-white/15 text-[11px] text-emerald-100">
+                            Status pengiriman: Menunggu konfirmasi kirim data.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================================
+             HALAMAN 8: MOOD BOOSTER (PENGINGAT & PENYEMANGAT BELAJAR DI KELAS)
+             ===================================================================== -->
+        <section id="page-8" class="lkpd-page hidden page-enter space-y-5">
+            <div class="max-w-2xl mx-auto glass-card-light rounded-[2rem] p-6 sm:p-8 space-y-6 border-2 border-pink-200">
+                <div class="text-center space-y-1.5">
+                    <span class="inline-block px-3.5 py-1 rounded-full bg-pink-100 text-pink-700 text-[11px] font-extrabold tracking-wider uppercase">
+                        Pengingat &amp; Mood Booster Kelas IX
+                    </span>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold text-emerald-950">
+                        Terima Kasih Sudah Bertahan Sejauh Ini ✨
+                    </h2>
+                </div>
+
+                <div class="bg-gradient-to-r from-emerald-50 via-teal-50 to-pink-50 border border-emerald-200 rounded-2xl p-4 sm:p-5 text-xs sm:text-sm text-slate-700 leading-relaxed">
+                    Menghitung ruang sampel, menentukan peluang, dan menganalisis data populasi memang butuh ketelitian ekstra. Kalau hari ini terasa sedikit menantang, pelan-pelan saja—kamu sudah melakukan yang terbaik di kelas!
+                </div>
+
+                <!-- 3 Pastel Reminder Cards -->
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-center">
+                    <div class="p-4 rounded-2xl bg-emerald-50 border border-emerald-200 space-y-1">
+                        <p class="text-sm font-extrabold text-emerald-900">Stay Hydrated 💧</p>
+                        <p class="text-xs text-slate-600 leading-relaxed">Sempatkan minum air putih sejenak supaya fokus otak tetap segar.</p>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-teal-50 border border-teal-200 space-y-1">
+                        <p class="text-sm font-extrabold text-teal-900">Napas Pelan 🌿</p>
+                        <p class="text-xs text-slate-600 leading-relaxed">Tarik napas pelan sebentar kalau soal cerita peluang terasa panjang.</p>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-pink-50 border border-pink-200 space-y-1">
+                        <p class="text-sm font-extrabold text-pink-900">Kamu Hebat ⭐</p>
+                        <p class="text-xs text-slate-600 leading-relaxed">Tetap percaya diri dan jangan lupa tersenyum hari ini ya!</p>
+                    </div>
+                </div>
+
+                <!-- 4 Interactive Classroom Situation Buttons -->
+                <div class="bg-slate-50 border border-slate-200 rounded-3xl p-4 sm:p-5 space-y-3.5">
+                    <p class="text-xs sm:text-sm font-extrabold text-slate-800 flex items-center gap-2">
+                        <span>💬 Lagi di situasi belajar yang mana nih?</span>
+                    </p>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                        <button type="button" onclick="selectMoodSituation(0, this)" class="mood-sit-btn p-3 rounded-2xl bg-gradient-to-r from-emerald-600 to-pink-500 text-white text-xs font-extrabold shadow-md transition">
+                            Titik Sampel Lagi Banyak
+                        </button>
+                        <button type="button" onclick="selectMoodSituation(1, this)" class="mood-sit-btn p-3 rounded-2xl bg-white hover:bg-emerald-50 border border-slate-200 text-slate-700 text-xs font-bold transition">
+                            Tangan Mulai Pegal Nulis
+                        </button>
+                        <button type="button" onclick="selectMoodSituation(2, this)" class="mood-sit-btn p-3 rounded-2xl bg-white hover:bg-pink-50 border border-slate-200 text-slate-700 text-xs font-bold transition">
+                            Jenis Sampling Bikin Bingung
+                        </button>
+                        <button type="button" onclick="selectMoodSituation(3, this)" class="mood-sit-btn p-3 rounded-2xl bg-white hover:bg-emerald-50 border border-slate-200 text-slate-700 text-xs font-bold transition">
+                            Kurang Teliti Menyederhanakan
+                        </button>
+                    </div>
+
+                    <div id="mood-situation-message" class="p-4 rounded-2xl bg-white border-l-4 border-l-pink-500 shadow-sm space-y-1">
+                        <p id="mood-sit-title" class="text-xs sm:text-sm font-extrabold text-pink-600">Fokus satu per satu ya! 🎲</p>
+                        <p id="mood-sit-body" class="text-xs text-slate-600 leading-relaxed">
+                            Data ruang sampel memang butuh ketelitian, tapi jangan panik. Daftarkan anggota kejadiannya perlahan, tahu-tahu pecahannya sudah ketemu!
+                        </p>
+                    </div>
+                </div>
+
+                <p class="text-center text-xs font-bold text-slate-400 pt-2 border-t border-slate-100">
+                    Salam hangat, <span class="text-emerald-700">Nadiva Angel</span> 🌸
+                </p>
+            </div>
+        </section>
+
+        <!-- =====================================================================
+             HALAMAN 9: SELF-REWARD (KLAIM DENGAN KATA ACAK UNIK TIAP SISWA)
+             ===================================================================== -->
+        <section id="page-9" class="lkpd-page hidden page-enter space-y-5">
+            <div class="max-w-2xl mx-auto glass-card-light rounded-[2rem] p-6 sm:p-8 space-y-6 border-2 border-emerald-200">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <span class="px-3.5 py-1 rounded-full bg-pink-100 text-pink-700 text-[11px] font-extrabold uppercase tracking-wider">
+                        &bull; Math Booster &bull; Kelas IX
+                    </span>
+                    <div class="flex items-center gap-1.5 text-xs font-extrabold">
+                        <span class="px-2.5 py-1 rounded-full bg-slate-100 text-slate-500">07</span>
+                        <span class="px-2.5 py-1 rounded-full bg-slate-100 text-slate-500">08</span>
+                        <span class="px-3 py-1 rounded-full bg-gradient-to-r from-emerald-600 to-pink-500 text-white">09</span>
+                    </div>
+                </div>
+
+                <div class="inline-block px-3.5 py-1 rounded-full bg-amber-100 border border-amber-300 text-amber-800 text-xs font-extrabold">
+                    SEMANGAT &amp; TERIMA KASIH ✨
+                </div>
+
+                <div class="bg-gradient-to-br from-emerald-50 via-white to-pink-50 border border-emerald-200 rounded-3xl p-5 sm:p-6 space-y-3">
+                    <h2 class="text-xl sm:text-2xl font-extrabold text-emerald-950">
+                        Hebat Sekali, <span id="reward-student-name" class="text-pink-600">Sobat Matematika</span>! 🌸
+                    </h2>
+                    <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+                        Terima kasih banyak atas fokus, ketelitian, dan semangat belajarmu selama menyelesaikan <strong>e-LKPD Peluang dan Pemilihan Sampel</strong> hari ini.
+                    </p>
+                    <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                        Semoga setiap langkah analisis data dan peluang yang kamu pelajari memudahkan langkahmu ke depan. Sekarang saatnya mengapresiasi diri sendiri!
+                    </p>
+                </div>
+
+                <!-- Pocket Voucher: Random Word Self-Reward Claim -->
+                <div class="rounded-3xl border-2 border-dashed border-emerald-400 bg-emerald-50/70 p-5 sm:p-6 text-center space-y-3">
+                    <p class="text-[11px] font-extrabold uppercase tracking-widest text-emerald-800">
+                        POCKET VOUCHER &bull; KODE KATA ACAK SISWA
+                    </p>
+
+                    <div id="reward-unclaimed-box">
+                        <button type="button" onclick="claimRandomSelfReward()" class="btn-shimmer px-6 py-3.5 rounded-2xl bg-gradient-to-r from-emerald-600 via-teal-600 to-pink-500 text-white text-xs sm:text-sm font-extrabold shadow-lg hover:opacity-95 transition active:scale-95">
+                            🎁 KLAIM KATA SELF-REWARD ACAK
+                        </button>
+                    </div>
+
+                    <div id="reward-claimed-box" class="hidden space-y-2.5">
+                        <div class="inline-block px-5 py-2.5 rounded-2xl bg-emerald-600 text-white font-extrabold text-xs sm:text-sm shadow-md">
+                            SELF-REWARD DIKLAIM! 🎉
+                        </div>
+                        <div class="p-3.5 rounded-2xl bg-white border border-pink-300 shadow-inner">
+                            <p class="text-[11px] font-bold text-slate-400 uppercase">Kode Kata Apresiasi Unikmu:</p>
+                            <p id="reward-random-code" class="font-math text-lg sm:text-xl font-extrabold bg-gradient-to-r from-emerald-700 to-pink-600 bg-clip-text text-transparent mt-0.5">
+                                BINTANG-PELUANG-09
+                            </p>
+                            <p id="reward-random-affirmation" class="text-xs font-semibold text-slate-700 mt-1">
+                                Sah berlaku hari ini! Selesai pelajaran nanti wajib istirahat sejenak atau jajan favorit tanpa rasa bersalah ya.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flex flex-col sm:flex-row items-center justify-center gap-3 pt-1 no-print">
+                    <button type="button" onclick="goToPage(8)" class="w-full sm:w-auto px-5 py-3 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs sm:text-sm font-extrabold transition">
+                        &larr; Kembali
+                    </button>
+                    <button type="button" onclick="goToPage(1)" class="w-full sm:w-auto px-6 py-3 rounded-2xl bg-gradient-to-r from-emerald-600 to-pink-500 text-white text-xs sm:text-sm font-extrabold shadow-md transition">
+                        Ulangi dari Awal ↺
+                    </button>
+                </div>
+
+                <p class="text-center text-xs font-bold text-slate-400 pt-2 border-t border-slate-100">
+                    Salam hangat, <span class="text-pink-600">Nadiva Angel</span> 💜
+                </p>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- =========================================================================
+         BOTTOM PAGE NAVIGATION BAR
+         ========================================================================= -->
+    <footer class="w-full max-w-5xl mx-auto px-3 sm:px-5 py-4 no-print">
+        <div class="glass-panel rounded-2xl px-4 py-3 flex items-center justify-between gap-3">
+            <button type="button" id="btn-prev-page" onclick="prevPage()" class="px-4 py-2 rounded-xl bg-white/15 hover:bg-white/25 text-white text-xs font-extrabold border border-white/20 disabled:opacity-40 transition">
+                &larr; Halaman Sebelumnya
+            </button>
+
+            <p class="hidden sm:block text-xs text-emerald-100/80 font-medium">
+                e-LKPD Math Booster Kelas IX &bull; Tutor <strong class="text-pink-300">Nadiva Angel</strong>
+            </p>
+
+            <button type="button" id="btn-next-page" onclick="nextPage()" class="btn-shimmer px-4 py-2 rounded-xl bg-gradient-to-r from-emerald-500 to-pink-500 text-white text-xs font-extrabold shadow-md disabled:opacity-40 transition">
+                Halaman Berikutnya &rarr;
+            </button>
+        </div>
+    </footer>
+
+    <!-- =========================================================================
+         JAVASCRIPT LOGIC
+         ========================================================================= -->
+    <script>
+        // Google Apps Script Endpoint
+        const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbx-_SLiPJa42gYGmadqh0l57-OzYOG9lbOLQoCPSyBiAylB-Yu4ODd3wpkE4QZHMO78dw/exec";
+
+        // Global State
+        let currentPage = 1;
+        const totalPages = 9;
+        let fetchedStudents = [];
+        let diceTotal = 0;
+        let dicePrime = 0;
+        let selectedUnderstanding = "";
+        let claimedRewardCode = "";
+
+        // 8 Concept Cards Data (Peluang, Peluang Empiris, Frekuensi Harapan, Pemilihan Sampel)
+        const conceptCardsData = [
+            {
+                category: "peluang",
+                badge: "Konsep 1 &bull; Ruang Sampel",
+                title: "Ruang Sampel & Titik Sampel",
+                formula: "S = {semua hasil} &bull; n(S)",
+                hint: "Himpunan seluruh kemungkinan hasil dari suatu percobaan acak.",
+                exampleTitle: "Contoh: 1 Koin & 1 Dadu",
+                exampleBody: "Banyak titik sampel pelemparan 1 koin (2 sisi) dan 1 dadu (6 sisi) secara bersamaan adalah n(S) = 2 &times; 6 = <b>12 titik sampel</b>."
+            },
+            {
+                category: "peluang",
+                badge: "Konsep 2 &bull; Peluang Teoretik",
+                title: "Rumus Peluang Kejadian A",
+                formula: "P(A) = n(A) / n(S)",
+                hint: "Nilai peluang selalu berada pada rentang 0 &le; P(A) &le; 1.",
+                exampleTitle: "Contoh: Kartu Bernomor 1–10",
+                exampleBody: "Terambil bilangan genap A = {2, 4, 6, 8, 10}, n(A) = 5. Maka P(A) = 5/10 = <b>1/2</b> (atau 0,5)."
+            },
+            {
+                category: "peluang",
+                badge: "Konsep 3 &bull; Peluang Empiris",
+                title: "Frekuensi Relatif Percobaan",
+                formula: "P<sub>empiris</sub>(A) = f(A) / n",
+                hint: "Perbandingan banyak kemunculan kejadian A terhadap total percobaan n.",
+                exampleTitle: "Contoh: Pelemparan Koin 50x",
+                exampleBody: "Jika sisi Angka muncul 28 kali dari 50 lemparan, maka peluang empirisnya = 28/50 = <b>0,56</b>."
+            },
+            {
+                category: "peluang",
+                badge: "Konsep 4 &bull; Frekuensi Harapan",
+                title: "Prediksi Kemunculan Kejadian",
+                formula: "F<sub>h</sub>(A) = P(A) &times; N",
+                hint: "Banyaknya kejadian A yang diharapkan muncul dari N kali percobaan.",
+                exampleTitle: "Contoh: Dadu Dilempar 180x",
+                exampleBody: "Peluang muncul mata dadu 5 adalah 1/6. Dalam 180 lemparan, F<sub>h</sub> = (1/6) &times; 180 = <b>30 kali</b>."
+            },
+            {
+                category: "peluang",
+                badge: "Konsep 5 &bull; Komplemen",
+                title: "Peluang Komplemen Kejadian",
+                formula: "P(A<sup>c</sup>) = 1 &minus; P(A)",
+                hint: "Peluang kejadian bukan A sama dengan 1 dikurangi peluang kejadian A.",
+                exampleTitle: "Contoh: Peluang Hujan = 0,35",
+                exampleBody: "Jika peluang turun hujan 0,35, maka peluang tidak hujan adalah 1 &minus; 0,35 = <b>0,65</b>."
+            },
+            {
+                category: "sampel",
+                badge: "Konsep 6 &bull; Populasi & Sampel",
+                title: "Populasi vs Sampel Penelitian",
+                formula: "Sampel &sub; Populasi",
+                hint: "Populasi adalah keseluruhan objek penelitian, sedangkan sampel adalah bagian representatif yang diteliti.",
+                exampleTitle: "Contoh: Survei Siswa SMP",
+                exampleBody: "Seluruh 850 siswa SMP adalah <b>Populasi</b>, sedangkan 85 siswa yang terpilih acak untuk diwawancarai adalah <b>Sampel</b>."
+            },
+            {
+                category: "sampel",
+                badge: "Konsep 7 &bull; Random Sampling",
+                title: "Acak Sederhana &amp; Sistematis",
+                formula: "Undian / Kelipatan k",
+                hint: "Simple Random memberi peluang sama tiap anggota; Systematic memilih setiap urutan ke-k.",
+                exampleTitle: "Contoh: Interval Sistematis",
+                exampleBody: "Memilih 20 dari 200 siswa dilakukan dengan mengambil setiap siswa kelipatan ke-(200/20) = <b>ke-10</b> dari daftar absen."
+            },
+            {
+                category: "sampel",
+                badge: "Konsep 8 &bull; Stratified &amp; Cluster",
+                title: "Sampel Berlapis &amp; Klaster",
+                formula: "Proporsional Strata / Wilayah",
+                hint: "Stratified membagi populasi ke tingkatan (kelas VII, VIII, IX); Cluster memilih kelompok wilayah secara acak.",
+                exampleTitle: "Contoh: Stratified Sampling",
+                exampleBody: "Mengambil 10% siswa dari masing-masing kelas VII, VIII, dan IX agar semua tingkatan terwakili adil."
+            }
+        ];
+
+        // 10 Evaluation Questions with Step-by-Step Explanations
+        const evalQuestionsData = [
+            {
+                topic: "Ruang Sampel",
+                level: "Dasar",
+                question: "Pada percobaan melempar 2 buah uang logam secara bersamaan, banyaknya anggota ruang sampel n(S) adalah ...",
+                options: ["2", "4", "6", "8"],
+                correct: 1,
+                explanation: "Setiap koin memiliki 2 sisi: Angka (A) dan Gambar (G). Ruang sampel 2 koin adalah S = {(A,A), (A,G), (G,A), (G,G)}, sehingga n(S) = 2 &times; 2 = 4."
+            },
+            {
+                topic: "Peluang Teoretik",
+                level: "Dasar",
+                question: "Sebuah dadu bermata enam dilempar sekali. Peluang munculnya mata dadu faktor dari 6 adalah ...",
+                options: ["1/6", "1/3", "1/2", "2/3"],
+                correct: 3,
+                explanation: "Ruang sampel S = {1, 2, 3, 4, 5, 6} &rArr; n(S) = 6. Faktor dari 6 adalah {1, 2, 3, 6} &rArr; n(A) = 4. Jadi P(A) = 4/6 = 2/3."
+            },
+            {
+                topic: "Peluang Empiris",
+                level: "Menengah",
+                question: "Dalam sebuah percobaan melambungkan koin sebanyak 80 kali, muncul sisi Gambar sebanyak 36 kali. Peluang empiris munculnya sisi Angka adalah ...",
+                options: ["0,45", "0,55", "0,36", "0,64"],
+                correct: 1,
+                explanation: "Frekuensi muncul Angka = 80 &minus; 36 = 44 kali. Peluang empiris Angka = 44 / 80 = 11 / 20 = 0,55."
+            },
+            {
+                topic: "Frekuensi Harapan",
+                level: "Menengah",
+                question: "Dua buah dadu dilambungkan bersama sebanyak 144 kali. Frekuensi harapan munculnya mata dadu berjumlah 7 adalah ...",
+                options: ["12 kali", "18 kali", "24 kali", "36 kali"],
+                correct: 2,
+                explanation: "n(S) dua dadu = 36. Jumlah 7: {(1,6),(2,5),(3,4),(4,3),(5,2),(6,1)} &rArr; n(A) = 6. P(A) = 6/36 = 1/6. Maka F<sub>h</sub> = (1/6) &times; 144 = 24 kali."
+            },
+            {
+                topic: "Peluang Komplemen",
+                level: "Menengah",
+                question: "Peluang seorang atlet panahan mengenai sasaran tengah adalah 0,78. Jika ia memanah sebanyak 50 kali, frekuensi harapan ia meleset dari sasaran tengah adalah ...",
+                options: ["11 kali", "22 kali", "39 kali", "44 kali"],
+                correct: 0,
+                explanation: "Peluang meleset P(A<sup>c</sup>) = 1 &minus; 0,78 = 0,22. Frekuensi harapan meleset = 0,22 &times; 50 = 11 kali."
+            },
+            {
+                topic: "Populasi & Sampel",
+                level: "Dasar",
+                question: "Dinas Pendidikan ingin meneliti rata-rata waktu belajar siswa SMP di Kota Bandung dengan mewawancarai 500 siswa yang dipilih secara acak dari 25 SMP. Yang merupakan sampel adalah ...",
+                options: ["Seluruh siswa SMP di Kota Bandung", "500 siswa yang terpilih diwawancarai", "25 sekolah di Jawa Barat", "Waktu belajar seluruh pelajar"],
+                correct: 1,
+                explanation: "Populasi adalah seluruh siswa SMP di Kota Bandung, sedangkan bagian representatif yang diambil datanya (500 siswa terpilih) disebut sampel."
+            },
+            {
+                topic: "Teknik Sampling",
+                level: "Menengah",
+                question: "Seorang guru memilih 10 siswa dari daftar absen kelas dengan cara mengambil nomor urut kelipatan 4 (absen 4, 8, 12, ...). Teknik pengambilan sampel ini disebut ...",
+                options: ["Simple Random Sampling", "Systematic Random Sampling", "Cluster Sampling", "Convenience Sampling"],
+                correct: 1,
+                explanation: "Memilih sampel berdasarkan interval atau kelipatan urutan tertentu setelah titik awal acak disebut Systematic Random Sampling (sampel acak sistematis)."
+            },
+            {
+                topic: "Stratified Sampling",
+                level: "HOTS",
+                question: "Sebuah sekolah memiliki 200 siswa kelas VII, 250 siswa kelas VIII, dan 150 siswa kelas IX. Jika akan diambil 60 siswa secara Stratified Random Sampling proporsional, banyak sampel dari kelas VIII adalah ...",
+                options: ["15 siswa", "20 siswa", "25 siswa", "30 siswa"],
+                correct: 2,
+                explanation: "Total populasi = 200 + 250 + 150 = 600 siswa. Proporsi sampel = 60/600 = 10%. Sampel kelas VIII = (250/600) &times; 60 = 25 siswa."
+            },
+            {
+                topic: "Bias Sampel",
+                level: "HOTS",
+                question: "Manakah cara pengambilan sampel berikut yang paling bebas dari bias untuk mengetahui jenis olahraga favorit seluruh warga sekolah?",
+                options: ["Menanyai 40 siswa di lapangan basket saat jam istirahat", "Mengundi 60 nomor induk siswa secara acak dari seluruh kelas VII, VIII, IX", "Membagikan angket hanya kepada anggota ekskul futsal", "Menanyai 20 siswa yang datang paling pagi"],
+                correct: 1,
+                explanation: "Mengundi nomor induk secara acak dari seluruh jenjang kelas memberi kesempatan yang sama bagi setiap siswa dan menghindari bias lokasi maupun hobi tertentu."
+            },
+            {
+                topic: "Aplikasi Peluang & Sampel",
+                level: "HOTS",
+                question: "Dalam kotak terdapat 6 bola hijau, 9 bola pink, dan 5 bola putih. Jika diambil satu bola secara acak, peluang terambil bola BUKAN berwarna pink adalah ...",
+                options: ["9/20", "11/20", "6/20", "3/4"],
+                correct: 1,
+                explanation: "Total bola n(S) = 6 + 9 + 5 = 20. Bola bukan pink = 6 hijau + 5 putih = 11 bola. Jadi peluangnya adalah 11/20."
+            }
+        ];
+
+        let evalIndex = 0;
+        let evalScore = 0;
+        let evalAnswersState = Array(evalQuestionsData.length).fill(null);
+
+        // Mood Booster Situations
+        const moodSituations = [
+            {
+                title: "Fokus satu per satu ya! 🎲",
+                body: "Data ruang sampel memang butuh ketelitian, tapi jangan panik. Daftarkan anggota kejadiannya perlahan, tahu-tahu pecahannya sudah ketemu!"
+            },
+            {
+                title: "Istirahatkan jemarimu 10 detik 🌿",
+                body: "Regangkan jari-jari tanganmu sebentar sambil menarik napas dalam. Setelah rileks, lanjutkan lagi dengan ritme yang nyaman ya."
+            },
+            {
+                title: "Ingat kata kuncinya saja! 🌸",
+                body: "Acak murni = Undian; Urutan kelipatan = Sistematis; Bagi per kelas = Stratified; Bagi per wilayah = Cluster. Mudah kan?"
+            },
+            {
+                title: "Salah hitung itu proses belajar ⭐",
+                body: "Nggak apa-apa kalau tadi sempat keliru menyederhanakan pecahan peluang. Cek kartu pembahasan 3D-nya, kamu pasti langsung paham!"
+            }
+        ];
+
+        // Random Word Pool for Student Self-Reward
+        const rewardAdjectives = ["BINTANG", "JUARA", "CERDAS", "HEBAT", "GEMILANG", "TANGGUH", "INSPIRATIF", "UNGGUL"];
+        const rewardNouns = ["PELUANG", "SAMPEL", "STATISTIKA", "MATEMATIKA", "LOGIKA", "ANALISIS", "EKSPERIMEN"];
+        const rewardAffirmations = [
+            "Sah berlaku hari ini! Selesai kelas nanti wajib jajan enak atau istirahat sejenak tanpa rasa bersalah ya.",
+            "Selamat! Kamu berhak mendapatkan waktu santai 15 menit dan camilan favorit setelah menuntaskan materi ini.",
+            "Apresiasi spesial untuk ketekunanmu! Ucapkan terima kasih pada dirimu sendiri yang sudah berjuang hari ini.",
+            "Keren banget! Kamu sudah menaklukkan Peluang & Pemilihan Sampel. Waktunya menikmati self-reward pilihanmu!"
+        ];
+
+        // Toast Helper
+        let toastTimer = null;
+        function popStickerToast(msg) {
+            const banner = document.getElementById('toast-banner');
+            const textEl = document.getElementById('toast-text');
+            textEl.textContent = msg;
+            banner.classList.remove('hidden');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => banner.classList.add('hidden'), 3400);
+        }
+
+        // Page Navigation
+        function goToPage(pageNum) {
+            if (pageNum < 1 || pageNum > totalPages) return;
+            currentPage = pageNum;
+
+            for (let i = 1; i <= totalPages; i++) {
+                const sec = document.getElementById(`page-${i}`);
+                const btn = document.getElementById(`nav-btn-${i}`);
+                if (i === pageNum) {
+                    sec.classList.remove('hidden');
+                    btn.className = "nav-pill shrink-0 px-3 py-1.5 rounded-xl text-xs font-extrabold bg-gradient-to-r from-emerald-500 to-pink-500 text-white shadow-md transition";
+                } else {
+                    sec.classList.add('hidden');
+                    btn.className = "nav-pill shrink-0 px-3 py-1.5 rounded-xl text-xs font-semibold bg-white/10 text-emerald-100 hover:bg-white/20 transition";
+                }
+            }
+
+            document.getElementById('page-indicator-pill').textContent = `Halaman ${pageNum} / ${totalPages}`;
+            document.getElementById('btn-prev-page').disabled = pageNum === 1;
+            document.getElementById('btn-next-page').disabled = pageNum === totalPages;
+
+            if (pageNum === 7 || pageNum === 9) {
+                updateRecapDisplay();
+            }
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function nextPage() { goToPage(currentPage + 1); }
+        function prevPage() { goToPage(currentPage - 1); }
+
+        // Student Identity & Apps Script Fetch
+        function syncStudentBadge() {
+            const name = document.getElementById('input-student-name').value.trim();
+            const cls = document.getElementById('input-student-class').value.trim();
+            const absen = document.getElementById('input-student-absen').value.trim();
+
+            const badge = document.getElementById('header-student-badge');
+            badge.textContent = name ? `${name} (${cls || 'IX'})` : "Siswa Belum Diisi";
+            updateRecapDisplay();
+        }
+
+        async function fetchStudentsFromScript() {
+            const btn = document.getElementById('btn-fetch-students');
+            const origHTML = btn.innerHTML;
+            btn.disabled = true;
+            btn.innerHTML = `<span>Memuat...</span>`;
+
+            try {
+                const res = await fetch(GOOGLE_SCRIPT_URL);
+                const json = await res.json();
+                const list = Array.isArray(json) ? json : (json.data || []);
+
+                if (list.length > 0) {
+                    fetchedStudents = list;
+                    const select = document.getElementById('server-student-select');
+                    select.innerHTML = `<option value="">-- Pilih Siswa (${list.length} data ditemukan) --</option>` +
+                        list.map((s, idx) => `<option value="${idx}">${s.nama || s.Nama || 'Siswa'} — ${s.kelas || s.Kelas || 'IX'} (Absen ${s.absen || s.Absen || '-'})</option>`).join('');
+                    document.getElementById('server-student-box').classList.remove('hidden');
+                    popStickerToast(`✅ Berhasil mengambil ${list.length} data siswa dari Google Sheets!`);
+                } else {
+                    popStickerToast("⚠️ Daftar siswa kosong di server, silakan ketik manual.");
+                }
+            } catch (err) {
+                popStickerToast("⚠️ Gagal terhubung ke server, silakan isi identitas secara manual.");
+            } finally {
+                btn.disabled = false;
+                btn.innerHTML = origHTML;
+                lucide.createIcons();
+            }
+        }
+
+        function applySelectedStudent() {
+            const idx = document.getElementById('server-student-select').value;
+            if (idx === "") return;
+            const s = fetchedStudents[parseInt(idx, 10)];
+            if (!s) return;
+
+            document.getElementById('input-student-name').value = s.nama || s.Nama || "";
+            document.getElementById('input-student-class').value = s.kelas || s.Kelas || "";
+            document.getElementById('input-student-absen').value = s.absen || s.Absen || "";
+            syncStudentBadge();
+            popStickerToast(`🌸 Identitas ${s.nama || s.Nama} berhasil dimuat!`);
+        }
+
+        // Page 3: Apersepsi Dice Simulator & Warmup
+        function rollApersepsiDice(times) {
+            let lastRoll = 1;
+            for (let i = 0; i < times; i++) {
+                lastRoll = Math.floor(Math.random() * 6) + 1;
+                diceTotal++;
+                if ([2, 3, 5].includes(lastRoll)) {
+                    dicePrime++;
+                }
+            }
+            const isPrime = [2, 3, 5].includes(lastRoll);
+            document.getElementById('apersepsi-dice-face').textContent = lastRoll;
+            document.getElementById('apersepsi-dice-status').textContent = isPrime
+                ? `Mata ${lastRoll} (Bilangan Prima ✓)`
+                : `Mata ${lastRoll} (Bukan Prima)`;
+            document.getElementById('stat-dice-total').textContent = diceTotal;
+            document.getElementById('stat-dice-prime').textContent = dicePrime;
+            document.getElementById('stat-dice-emp').textContent = (dicePrime / diceTotal).toFixed(2).replace('.', ',');
+        }
+
+        function resetApersepsiDice() {
+            diceTotal = 0;
+            dicePrime = 0;
+            document.getElementById('apersepsi-dice-face').textContent = "🎲";
+            document.getElementById('apersepsi-dice-status').textContent = "Belum dilempar";
+            document.getElementById('stat-dice-total').textContent = "0";
+            document.getElementById('stat-dice-prime').textContent = "0";
+            document.getElementById('stat-dice-emp').textContent = "0,00";
+        }
+
+        function checkApersepsiAnswer(isCorrect) {
+            const fb = document.getElementById('apersepsi-feedback');
+            fb.classList.remove('hidden');
+            if (isCorrect) {
+                fb.className = "p-3.5 rounded-2xl bg-emerald-500/25 border border-emerald-300/40 text-emerald-100 text-xs font-bold leading-relaxed";
+                fb.innerHTML = "✅ Tepat sekali! Sampel yang hanya diambil di stan bakso akan bias karena tidak mewakili siswa kelas VII, VIII, dan IX secara acak.";
+            } else {
+                fb.className = "p-3.5 rounded-2xl bg-rose-500/25 border border-rose-300/40 text-rose-100 text-xs font-bold leading-relaxed";
+                fb.innerHTML = "❌ Kurang tepat. Jika hanya mewawancarai siswa di stan bakso, mayoritas pasti menjawab bakso (terjadi bias pemilihan sampel).";
+            }
+        }
+
+        // Page 4: Concept Simulators & 3D Flip Cards
+        function updateConceptSimulator() {
+            const na = parseInt(document.getElementById('sim-na-slider').value, 10);
+            const nTrials = parseInt(document.getElementById('sim-n-slider').value, 10);
+            const prob = na / 20;
+            const comp = 1 - prob;
+            const fh = prob * nTrials;
+
+            document.getElementById('sim-na-label').textContent = `${na} dari 20`;
+            document.getElementById('sim-n-label').textContent = `${nTrials} kali`;
+            document.getElementById('sim-prob-out').textContent = `${na}/20 = ${prob.toFixed(2).replace('.', ',')}`;
+            document.getElementById('sim-comp-out').textContent = comp.toFixed(2).replace('.', ',');
+            document.getElementById('sim-fh-out').textContent = `${Number.isInteger(fh) ? fh : fh.toFixed(1)} kali`;
+        }
+
+        function updateSamplingSimulator() {
+            const totalSample = parseInt(document.getElementById('sim-sample-slider').value, 10);
+            const pct = Math.round((totalSample / 900) * 100);
+            const s7 = Math.round((300 / 900) * totalSample);
+            const s8 = Math.round((350 / 900) * totalSample);
+            const s9 = Math.round((250 / 900) * totalSample);
+
+            document.getElementById('sim-sample-total-label').textContent = `${totalSample} siswa (${pct}%)`;
+            document.getElementById('sim-s7').textContent = `${s7} siswa`;
+            document.getElementById('sim-s8').textContent = `${s8} siswa`;
+            document.getElementById('sim-s9').textContent = `${s9} siswa`;
+        }
+
+        function renderConceptCardsGrid(filterCat = 'all') {
+            const grid = document.getElementById('concept-cards-grid');
+            const filtered = filterCat === 'all'
+                ? conceptCardsData
+                : conceptCardsData.filter(c => c.category === filterCat);
+
+            grid.innerHTML = filtered.map(c => `
+                <div class="h-[245px] perspective-container cursor-pointer" onclick="this.querySelector('.card-inner').classList.toggle('is-flipped')">
+                    <div class="card-inner concept-flip-card">
+                        <div class="card-face glass-card-light p-4 flex flex-col justify-between text-center">
+                            <div class="flex items-center justify-between">
+                                <span class="px-2.5 py-0.5 rounded-full ${c.category === 'peluang' ? 'bg-emerald-100 text-emerald-800' : 'bg-pink-100 text-pink-800'} text-[10px] font-extrabold">
+                                    ${c.badge}
+                                </span>
+                                <span class="text-[11px] font-bold text-slate-400">Balik ↻</span>
+                            </div>
+                            <div class="my-auto space-y-1.5">
+                                <p class="text-xs font-extrabold text-slate-800">${c.title}</p>
+                                <p class="font-math text-sm sm:text-base font-extrabold text-emerald-800 bg-emerald-50/80 border border-emerald-200 rounded-xl py-2 px-2">
+                                    ${c.formula}
+                                </p>
+                                <p class="text-[11px] text-slate-600 leading-snug">${c.hint}</p>
+                            </div>
+                            <span class="text-[11px] font-extrabold text-pink-600">Klik untuk contoh soal &rarr;</span>
+                        </div>
+                        <div class="card-face card-back bg-gradient-to-br from-emerald-950 via-teal-950 to-pink-950 text-white p-4 border border-pink-400/40 flex flex-col justify-between">
+                            <div class="flex items-center justify-between">
+                                <span class="text-[11px] font-extrabold text-pink-300">${c.exampleTitle}</span>
+                                <span class="text-xs text-emerald-200">↺</span>
+                            </div>
+                            <div class="my-auto p-3 rounded-2xl bg-white/10 border border-white/15 text-xs text-emerald-50 leading-relaxed">
+                                ${c.exampleBody}
+                            </div>
+                            <span class="text-[10px] text-pink-200 text-right">Klik kartu untuk kembali</span>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function filterConceptCards(cat) {
+            renderConceptCardsGrid(cat);
+        }
+
+        function flipAllConceptCards(flippedState) {
+            document.querySelectorAll('.concept-flip-card').forEach(el => {
+                el.classList.toggle('is-flipped', flippedState);
+            });
+        }
+
+        // Page 6: Evaluation (10 Questions + 3D Flip Explanation)
+        function renderEvalQuestion() {
+            const q = evalQuestionsData[evalIndex];
+            const userChoice = evalAnswersState[evalIndex];
+            const letters = ['A', 'B', 'C', 'D'];
+
+            document.getElementById('eval-card-inner').classList.remove('is-flipped');
+            document.getElementById('eval-progress-text').textContent = `Soal ${evalIndex + 1} / ${evalQuestionsData.length}`;
+            document.getElementById('eval-topic-badge').textContent = q.topic;
+            document.getElementById('eval-level-badge').textContent = `Level: ${q.level}`;
+            document.getElementById('eval-question-text').innerHTML = `${evalIndex + 1}. ${q.question}`;
+
+            const optGrid = document.getElementById('eval-options-grid');
+            optGrid.innerHTML = q.options.map((opt, idx) => {
+                let btnStyle = "border-emerald-200 bg-white hover:border-pink-400 hover:bg-pink-50/40 text-slate-800";
+                let badgeStyle = "bg-emerald-100 text-emerald-800";
+
+                if (userChoice !== null) {
+                    if (idx === q.correct) {
+                        btnStyle = "border-emerald-500 bg-emerald-50 text-emerald-950 shadow-sm";
+                        badgeStyle = "bg-emerald-600 text-white";
+                    } else if (idx === userChoice) {
+                        btnStyle = "border-rose-500 bg-rose-50 text-rose-950";
+                        badgeStyle = "bg-rose-600 text-white";
+                    } else {
+                        btnStyle = "border-slate-200 bg-slate-50 opacity-60 text-slate-500";
+                    }
+                }
+
+                return `
+                    <button type="button" onclick="answerEvalQuestion(${idx})" ${userChoice !== null ? 'disabled' : ''} class="flex items-center gap-3 p-3 rounded-2xl border-2 ${btnStyle} text-left transition">
+                        <span class="w-7 h-7 rounded-xl ${badgeStyle} font-extrabold text-xs flex items-center justify-center shrink-0">
+                            ${letters[idx]}
+                        </span>
+                        <span class="text-xs sm:text-sm font-bold">${opt}</span>
+                    </button>
+                `;
+            }).join('');
+
+            const fbEl = document.getElementById('eval-feedback-text');
+            const flipBtn = document.getElementById('btn-flip-eval');
+
+            if (userChoice !== null) {
+                const isRight = userChoice === q.correct;
+                fbEl.innerHTML = isRight
+                    ? `<span class="text-emerald-700">🎉 Benar! Klik tombol di samping untuk pembahasan 3D.</span>`
+                    : `<span class="text-rose-600">❌ Kurang tepat. Klik tombol di samping untuk lihat pembahasan!</span>`;
+                flipBtn.classList.remove('hidden');
+                flipBtn.classList.add('inline-flex');
+            } else {
+                fbEl.textContent = "Pilih jawaban A, B, C, atau D di atas!";
+                flipBtn.classList.add('hidden');
+                flipBtn.classList.remove('inline-flex');
+            }
+
+            // Back Face Explanation
+            document.getElementById('eval-correct-ans-text').innerHTML = `${letters[q.correct]}. ${q.options[q.correct]}`;
+            document.getElementById('eval-explanation-text').innerHTML = q.explanation;
+
+            // Dots bar
+            const dotsBar = document.getElementById('eval-dots-bar');
+            dotsBar.innerHTML = evalQuestionsData.map((_, i) => {
+                let dotCls = "bg-white/15 text-white border-white/20";
+                if (evalAnswersState[i] !== null) {
+                    dotCls = evalAnswersState[i] === evalQuestionsData[i].correct
+                        ? "bg-emerald-500 text-white border-emerald-300"
+                        : "bg-rose-500 text-white border-rose-300";
+                }
+                if (i === evalIndex) dotCls += " ring-2 ring-pink-300 scale-105";
+                return `<button type="button" onclick="jumpToEval(${i})" class="w-7 h-7 rounded-lg border text-xs font-extrabold ${dotCls} transition">${i + 1}</button>`;
+            }).join('');
+        }
+
+        function answerEvalQuestion(choiceIdx) {
+            if (evalAnswersState[evalIndex] !== null) return;
+            evalAnswersState[evalIndex] = choiceIdx;
+
+            let correctTotal = 0;
+            evalAnswersState.forEach((ans, idx) => {
+                if (ans === evalQuestionsData[idx].correct) correctTotal++;
+            });
+            evalScore = correctTotal * 10;
+
+            document.getElementById('eval-score-badge').textContent = `Skor: ${evalScore}`;
+            renderEvalQuestion();
+            updateRecapDisplay();
+        }
+
+        function flipEvalCard() {
+            document.getElementById('eval-card-inner').classList.toggle('is-flipped');
+        }
+
+        function jumpToEval(idx) {
+            evalIndex = idx;
+            renderEvalQuestion();
+        }
+
+        function nextEvalQuestion() {
+            evalIndex = (evalIndex + 1) % evalQuestionsData.length;
+            renderEvalQuestion();
+        }
+
+        function prevEvalQuestion() {
+            evalIndex = (evalIndex - 1 + evalQuestionsData.length) % evalQuestionsData.length;
+            renderEvalQuestion();
+        }
+
+        // Page 7: Reflection & Google Sheets Submit
+        function selectUnderstanding(btn, label) {
+            selectedUnderstanding = label;
+            document.querySelectorAll('.und-btn').forEach(b => {
+                b.className = "und-btn p-2.5 rounded-xl border border-emerald-200 bg-emerald-50 text-xs font-bold text-emerald-900 transition";
+            });
+            btn.className = "und-btn p-2.5 rounded-xl bg-gradient-to-r from-emerald-600 to-pink-500 text-white text-xs font-extrabold shadow-md transition";
+            updateRecapDisplay();
+        }
+
+        function updateRecapDisplay() {
+            const name = document.getElementById('input-student-name').value.trim() || "Siswa Kelas IX";
+            const cls = document.getElementById('input-student-class').value.trim() || "IX";
+            const absen = document.getElementById('input-student-absen').value.trim() || "-";
+
+            document.getElementById('recap-name').textContent = name;
+            document.getElementById('recap-class').textContent = `${cls} / Absen ${absen}`;
+            document.getElementById('recap-score').textContent = `${evalScore} / 100`;
+            document.getElementById('recap-understanding').textContent = selectedUnderstanding || "Belum dipilih";
+            document.getElementById('reward-student-name').textContent = name;
+        }
+
+        async function submitToGoogleSheets() {
+            const name = document.getElementById('input-student-name').value.trim();
+            if (!name) {
+                popStickerToast("⚠️ Isi nama lengkapmu terlebih dahulu di Halaman 1 ya!");
+                goToPage(1);
+                return;
+            }
+
+            const btn = document.getElementById('btn-submit-sheets');
+            const statusBox = document.getElementById('sheets-status-box');
+            btn.disabled = true;
+            btn.textContent = "⏳ Mengirim ke Google Sheets...";
+
+            const payload = {
+                tutor: "Nadiva Angel",
+                materi: "Peluang dan Pemilihan Sampel Kelas IX",
+                nama: name,
+                kelas: `${document.getElementById('input-student-class').value.trim()} / Absen ${document.getElementById('input-student-absen').value.trim()}`,
+                skor: `${evalScore} (${evalScore / 10}/10 Benar)`,
+                pemahaman: selectedUnderstanding || "Tidak diisi",
+                metodeFavorit: document.getElementById('ref-favorite').value.trim() || "-",
+                tantangan: document.getElementById('ref-note').value.trim() || "-",
+                selfReward: claimedRewardCode || "Belum diklaim"
+            };
+
+            try {
+                await fetch(GOOGLE_SCRIPT_URL, {
+                    method: "POST",
+                    mode: "no-cors",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify(payload)
+                });
+                statusBox.className = "p-3 rounded-2xl bg-emerald-500/25 border border-emerald-300/40 text-xs font-bold text-emerald-100";
+                statusBox.textContent = "✅ Berhasil! Rekap hasil belajar dan refleksimu telah terkirim ke Google Sheets Nadiva Angel.";
+                popStickerToast("🎉 Data berhasil dikirim ke Google Sheets!");
+            } catch (err) {
+                statusBox.className = "p-3 rounded-2xl bg-rose-500/25 border border-rose-300/40 text-xs font-bold text-rose-100";
+                statusBox.textContent = "⚠️ Koneksi terganggu, silakan simpan laporan PDF sebagai cadangan.";
+            } finally {
+                btn.disabled = false;
+                btn.textContent = "📤 Kirim Hasil ke Google Sheets";
+            }
+        }
+
+        // Page 8: Mood Booster Interactive Selector
+        function selectMoodSituation(idx, btnEl) {
+            document.querySelectorAll('.mood-sit-btn').forEach(b => {
+                b.className = "mood-sit-btn p-3 rounded-2xl bg-white hover:bg-emerald-50 border border-slate-200 text-slate-700 text-xs font-bold transition";
+            });
+            btnEl.className = "mood-sit-btn p-3 rounded-2xl bg-gradient-to-r from-emerald-600 to-pink-500 text-white text-xs font-extrabold shadow-md transition";
+
+            document.getElementById('mood-sit-title').textContent = moodSituations[idx].title;
+            document.getElementById('mood-sit-body').textContent = moodSituations[idx].body;
+        }
+
+        // Page 9: Claim Self-Reward with Random Word per Student
+        function claimRandomSelfReward() {
+            const adj = rewardAdjectives[Math.floor(Math.random() * rewardAdjectives.length)];
+            const noun = rewardNouns[Math.floor(Math.random() * rewardNouns.length)];
+            const absen = document.getElementById('input-student-absen').value.trim() || Math.floor(10 + Math.random() * 89);
+            const aff = rewardAffirmations[Math.floor(Math.random() * rewardAffirmations.length)];
+
+            claimedRewardCode = `${adj}-${noun}-${absen}`;
+            document.getElementById('reward-random-code').textContent = claimedRewardCode;
+            document.getElementById('reward-random-affirmation').textContent = aff;
+
+            document.getElementById('reward-unclaimed-box').classList.add('hidden');
+            document.getElementById('reward-claimed-box').classList.remove('hidden');
+            popStickerToast(`🎉 Selamat! Kode Self-Reward ${claimedRewardCode} berhasil diklaim!`);
+        }
+
+        // Window Onload Init
+        window.onload = function () {
+            lucide.createIcons();
+            updateConceptSimulator();
+            updateSamplingSimulator();
+            renderConceptCardsGrid('all');
+            renderEvalQuestion();
+            goToPage(1);
+        };
+    </script>
+</body>
+</html>
